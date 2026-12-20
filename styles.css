@@ -135,3 +135,23 @@
 .js .scene-steps.steps-revealed:not(.steps-instant) :is(.layer-2309-629,.layer-2309-631) img {
   transition:clip-path 320ms linear var(--step-delay,0ms);
 }
+
+/* FAQ: keep the yacht visible, bringing in the alternating text blocks
+   in top-to-bottom reading order. Mobile keeps its original accordion. */
+.scene-faq :is(.layer-2309-638,.layer-2309-807,.layer-2309-821,.layer-2309-816){--faq-delay:0ms}
+.scene-faq :is(.layer-2309-650,.layer-2309-809,.layer-2309-823,.layer-2309-817){--faq-delay:550ms}
+.scene-faq :is(.layer-2309-642,.layer-2302-238,.layer-2309-825,.layer-2309-819){--faq-delay:1100ms}
+.scene-faq :is(.layer-2309-654,.layer-2302-234,.layer-2309-827){--faq-delay:1650ms}
+.scene-faq .layer-2309-646{--faq-delay:2200ms}
+.js .desktop .scene-faq:not(.faq-revealed) :is(.layer-2309-638,.layer-2309-642,.layer-2309-646) {
+  opacity:0; transform:translateX(-24px);
+}
+.js .desktop .scene-faq:not(.faq-revealed) :is(.layer-2309-650,.layer-2309-654) {
+  opacity:0; transform:translateX(24px);
+}
+.js .mobile .scene-faq:not(.faq-revealed) :is(.layer-2309-807,.layer-2309-809,.layer-2302-238,.layer-2302-234,.layer-2309-816,.layer-2309-817,.layer-2309-819,.layer-2309-821,.layer-2309-823,.layer-2309-825,.layer-2309-827) {
+  opacity:0; transform:translateY(12px); pointer-events:none;
+}
+.js .scene-faq.faq-revealed:not(.faq-instant) :is(.layer-2309-638,.layer-2309-642,.layer-2309-646,.layer-2309-650,.layer-2309-654,.layer-2309-807,.layer-2309-809,.layer-2302-238,.layer-2302-234,.layer-2309-816,.layer-2309-817,.layer-2309-819,.layer-2309-821,.layer-2309-823,.layer-2309-825,.layer-2309-827) {
+  transition:opacity 520ms ease var(--faq-delay,0ms), transform 520ms cubic-bezier(.22,.61,.36,1) var(--faq-delay,0ms);
+}

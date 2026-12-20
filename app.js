@@ -40,6 +40,8 @@ const featureScenes = document.querySelectorAll('.scene-features');
 const featureTimers = new Map();
 const stepScenes = document.querySelectorAll('.scene-steps');
 const stepTimers = new Map();
+const faqScenes = document.querySelectorAll('.scene-faq');
+const faqTimers = new Map();
 // Pair each original dashed-arrow asset with its original caption.
 const featurePairs = {
   desktop: [[596,604],[598,606],[600,608],[602,610]],
@@ -122,6 +124,7 @@ function checkCarousels() {
   checkChatScenes();
   checkFeatureScenes();
   checkStepScenes();
+  checkFaqScenes();
 }
 // Reveal the chat in three timed stages after the background enters view.
 // The final state is preserved when returning upward, just like the tabs scene.
@@ -224,6 +227,41 @@ function checkStepScenes() {
       }
     } else if (v.sceneVisible < .85) {
       cancelStepEntrance(scene);
+    }
+  }
+}
+// FAQ follows the reading order: desktop left, right, left, right, left.
+// On mobile, each original accordion question appears with its own arrow.
+function cancelFaqEntrance(scene) {
+  if (faqTimers.has(scene)) clearTimeout(faqTimers.get(scene));
+  faqTimers.delete(scene);
+}
+function checkFaqScenes() {
+  for (const scene of faqScenes) {
+    const v = visibility(scene);
+    if (!v.scene.width || !v.scene.height || v.scene.top >= window.innerHeight) {
+      cancelFaqEntrance(scene);
+      scene.classList.remove('faq-revealed', 'faq-instant');
+      continue;
+    }
+    if (scene.classList.contains('faq-revealed')) {
+      cancelFaqEntrance(scene);
+      continue;
+    }
+    if (v.sceneVisible >= .89) {
+      if (scrollDirection > 0 && !faqTimers.has(scene)) {
+        faqTimers.set(scene,setTimeout(() => {
+          faqTimers.delete(scene);
+          if (visibility(scene).sceneVisible >= .85) {
+            scene.classList.remove('faq-instant');
+            scene.classList.add('faq-revealed');
+          }
+        }, 380));
+      } else if (scrollDirection < 0 && !faqTimers.has(scene)) {
+        scene.classList.add('faq-instant', 'faq-revealed');
+      }
+    } else if (v.sceneVisible < .85) {
+      cancelFaqEntrance(scene);
     }
   }
 }
