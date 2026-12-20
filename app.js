@@ -34,16 +34,31 @@ window.visualViewport?.addEventListener('resize', resize, {passive: true});
 widthQuery.addEventListener('change', resize);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
+// Launch the app-switcher when a meaningful portion of the screens is visible.
 const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) if (entry.isIntersecting) {
-    entry.target.classList.add('revealed');
-    observer.unobserve(entry.target);
+  for (const entry of entries) {
+    if (entry.isIntersecting && entry.intersectionRatio >= .35) {
+      entry.target.classList.add('revealed');
+    } else if (!entry.isIntersecting) {
+      // Reset only once completely off-screen, so the entrance can replay.
+      entry.target.classList.remove('revealed', 'interacted');
+    }
   }
-}, {threshold: .2});
+}, {threshold: [0, .35]});
 for (const carousel of carousels) {
   if (reduced.matches) carousel.classList.add('revealed');
   else observer.observe(carousel);
 }
+reduced.addEventListener('change', () => {
+  for (const carousel of carousels) {
+    if (reduced.matches) {
+      carousel.classList.add('revealed');
+      observer.unobserve(carousel);
+    } else {
+      observer.observe(carousel);
+    }
+  }
+});
 const mobilePhones = [...document.querySelectorAll('.mobile-phone')];
 const dots = [...document.querySelectorAll('.carousel-dots button')];
 let current = 2;
@@ -55,13 +70,17 @@ function selectPhone(index) {
     phone.style.setProperty('--depth', -Math.abs(n) * 56 + 'px');
     phone.style.setProperty('--angle', -n * 28 + 'deg');
     phone.style.setProperty('--order', 5 - Math.abs(n));
+    phone.style.setProperty('--intro-delay', (Math.abs(n) * 120 + (n > 0 ? 100 : 0)) + 'ms');
     phone.setAttribute('aria-pressed', i === current);
   }
   dots.forEach((d, i) => d.setAttribute('aria-pressed', i === current));
 }
 selectPhone(2);
 for (const button of [...mobilePhones, ...dots]) {
-  button.addEventListener('click', () => selectPhone(Number(button.dataset.index)));
+  button.addEventListener('click', () => {
+    document.querySelector('.mobile-carousel').classList.add('interacted', 'revealed');
+    selectPhone(Number(button.dataset.index));
+  });
 }
 const mobileCarousel = document.querySelector('.mobile-carousel');
 let touchX = null;
@@ -69,7 +88,10 @@ mobileCarousel.addEventListener('touchstart', e => { touchX = e.changedTouches[0
 mobileCarousel.addEventListener('touchend', e => {
   if(touchX === null) return;
   const delta = e.changedTouches[0].clientX - touchX;
-  if(Math.abs(delta) > 40) selectPhone(current + (delta < 0 ? 1 : -1));
+  if(Math.abs(delta) > 40) {
+    mobileCarousel.classList.add('interacted', 'revealed');
+    selectPhone(current + (delta < 0 ? 1 : -1));
+  }
   touchX = null;
 }, {passive:true});
 for (const card of document.querySelectorAll('.flip-card')) {
