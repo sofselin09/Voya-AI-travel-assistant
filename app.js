@@ -1,0 +1,79 @@
+/* Voya interaction layer: independent of Figma-generated geometry. */
+document.documentElement.classList.add('js');
+const desktop = document.querySelector('.desktop');
+const mobile = document.querySelector('.mobile');
+const widthQuery = matchMedia('(max-width: 767px)');
+function resize() {
+  const base = widthQuery.matches ? 390 : 1440;
+  document.documentElement.style.setProperty('--scale', document.documentElement.clientWidth / base);
+}
+resize();
+window.addEventListener('resize', resize, {passive: true});
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) {
+    entry.target.classList.add('revealed');
+    observer.unobserve(entry.target);
+  }
+}, {threshold: .2});
+for (const carousel of carousels) {
+  if (reduced.matches) carousel.classList.add('revealed');
+  else observer.observe(carousel);
+}
+const mobilePhones = [...document.querySelectorAll('.mobile-phone')];
+const dots = [...document.querySelectorAll('.carousel-dots button')];
+let current = 2;
+function selectPhone(index) {
+  current = (index + 5) % 5;
+  for (const [i, phone] of mobilePhones.entries()) {
+    const n = ((i - current + 7) % 5) - 2;
+    phone.style.setProperty('--offset', n * 105 + 'px');
+    phone.style.setProperty('--depth', -Math.abs(n) * 56 + 'px');
+    phone.style.setProperty('--angle', -n * 28 + 'deg');
+    phone.style.setProperty('--order', 5 - Math.abs(n));
+    phone.setAttribute('aria-pressed', i === current);
+  }
+  dots.forEach((d, i) => d.setAttribute('aria-pressed', i === current));
+}
+selectPhone(2);
+for (const button of [...mobilePhones, ...dots]) {
+  button.addEventListener('click', () => selectPhone(Number(button.dataset.index)));
+}
+const mobileCarousel = document.querySelector('.mobile-carousel');
+let touchX = null;
+mobileCarousel.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
+mobileCarousel.addEventListener('touchend', e => {
+  if(touchX === null) return;
+  const delta = e.changedTouches[0].clientX - touchX;
+  if(Math.abs(delta) > 40) selectPhone(current + (delta < 0 ? 1 : -1));
+  touchX = null;
+}, {passive:true});
+for (const card of document.querySelectorAll('.flip-card')) {
+  card.addEventListener('click', () => {
+    const flipped = card.getAttribute('aria-pressed') !== 'true';
+    card.setAttribute('aria-pressed', flipped);
+    card.querySelector('.flip-back').setAttribute('aria-hidden', !flipped);
+  });
+}
+for (const button of document.querySelectorAll('.demo-button')) {
+  button.addEventListener('click', () => {
+    (widthQuery.matches ? mobile : desktop).querySelector('.scene-chat').scrollIntoView({behavior:reduced.matches?'auto':'smooth'});
+  });
+}
+const faq = [
+ ['Что такое VOYA?', 'VOYA — AI-ассистент для планирования путешествий, который помогает организовать поездку, проверить важные детали и собрать всю информацию в одном месте.'],
+ ['VOYA бронирует билеты и отели?', 'Нет. VOYA помогает находить подходящие варианты, анализировать их и планировать поездку. Бронирование осуществляется на сайтах соответствующих сервисов.'],
+ ['Можно добавить уже купленные билеты?', 'Да. Ты можешь собрать уже оформленные билеты, бронирования, маршрут и другую важную информацию в своём путешествии, чтобы всё было под рукой.'],
+ ['Как AI учитывает индивидуальные запросы?', 'Ты можешь указать свои предпочтения, ограничения и особые требования. VOYA анализирует информацию о поездке с учётом этих условий и помогает выявить неподходящие варианты или важные нюансы.']
+];
+const dialog = document.querySelector('#faq-dialog');
+function openFAQ(index) {
+  const [q,a]=faq[index]; dialog.querySelector('h2').textContent=q;dialog.querySelector('p').textContent=a;dialog.showModal();
+}
+document.querySelectorAll('.faq-toggle').forEach(el => {
+  el.addEventListener('click', () => openFAQ(Number(el.dataset.faq)));
+  el.addEventListener('keydown', e => {if(e.key==='Enter'||e.key===' '){e.preventDefault();openFAQ(Number(el.dataset.faq))}});
+});
+dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});

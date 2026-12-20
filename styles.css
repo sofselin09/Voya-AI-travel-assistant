@@ -1,0 +1,34 @@
+:root{--blue:#020976;--paper:#f9fcff;--cream:#fff8da;--scale:1;color:var(--blue);font-family:Montserrat,sans-serif}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:var(--paper);overflow-x:clip}p,h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px solid #2832c9;outline-offset:4px}img{vertical-align:middle}
+.layout{width:1440px;zoom:var(--scale);margin:0 auto}.layout.mobile{display:none;width:390px}.scene{position:relative;overflow:hidden;width:100%;height:1024px;isolation:isolate}.mobile .scene{height:841.375px}.demo-button:hover{box-shadow:0 3px 18px #fff8da66}.scene-hero a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:767px){.layout.desktop{display:none}.layout.mobile{display:block}}
+/* Preserve the Figma layout while animating the five device layers. */
+.desktop-carousel .phone-card{transition:left 1.05s cubic-bezier(.16,1,.3,1),transform 1.05s cubic-bezier(.16,1,.3,1),opacity .4s;transition-delay:var(--delay);will-change:transform,left;z-index:calc(5 - max(calc(var(--i) - 2),calc(2 - var(--i))))}
+.js .desktop-carousel:not(.revealed) .phone-card{left:562.57px!important;transform:translateZ(calc(-40px * max(calc(var(--i) - 2),calc(2 - var(--i))))) rotateY(0deg)!important;opacity:0}
+.js .desktop-carousel:not(.revealed) .phone-card[style*="--i:2"]{opacity:1}
+.mobile-carousel{position:absolute;top:278px;left:0;width:390px;height:420px;perspective:850px;transform-style:preserve-3d}
+.mobile-phone{position:absolute;top:0;left:101px;width:188px;height:405px;border-radius:27px;padding:0;overflow:hidden;background:#fff;box-shadow:0 5px 8px #0004;transform:translateX(var(--offset,0px)) translateZ(var(--depth,0px)) rotateY(var(--angle,0deg));z-index:var(--order,1);transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .5s}
+.mobile-phone img{display:block;width:100%;height:100%;object-fit:cover}
+.js .mobile-carousel:not(.revealed) .mobile-phone{transform:none;opacity:0}
+.js .mobile-carousel:not(.revealed) .mobile-phone[data-index="2"]{opacity:1;z-index:5}
+.carousel-dots{position:absolute;top:732px;left:0;right:0;display:flex;gap:10px;justify-content:center}
+.carousel-dots button{width:9px;height:9px;border-radius:50%;padding:0;background:#cbd2e6}.carousel-dots button[aria-pressed=true]{background:var(--blue)}
+/* 3D flip cards — original front layers keep their exact geometry. */
+.flip-card{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:var(--radius);background:none;padding:0;perspective:1200px;display:block;text-align:left}
+.flip-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,.75,.25,1)}
+.flip-card[aria-pressed=true] .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flip-front{border-radius:var(--radius)}.flip-art{position:absolute;left:calc(-1 * var(--x));top:calc(-1 * var(--y));width:1440px;height:1024px;display:block;pointer-events:none}
+.mobile .flip-art{width:390px;height:841.375px}
+.flip-back{border-radius:var(--radius);transform:rotateY(180deg);background:#e8eef8;color:var(--blue);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:45px 52px;font-size:24px;line-height:1.28}
+.flip-back strong{font-size:32px;font-weight:500;line-height:1.08}.back-caption{font-size:22px}.card-list{display:flex;flex-direction:column;gap:12px}.card-list>span{display:block;padding-left:23px;position:relative}.card-list>span::before{content:'—';position:absolute;left:0}.flip-return{position:absolute;right:40px;top:26px;font-size:30px}
+.mobile .flip-back{padding:19px 26px;gap:8px;font-size:12px;line-height:1.2}.mobile .flip-back strong{font-size:17px}.mobile .back-caption{font-size:13px}.mobile .card-list{gap:5px}.mobile .card-list>span{padding-left:14px}.mobile .flip-return{right:24px;top:13px;font-size:19px}
+/* Figma glass cards: translucent background and backdrop blur. */
+.scene-steps :is(.layer-2309-615,.layer-2309-619,.layer-2309-623,.layer-2309-792,.layer-2309-796,.layer-2309-800){background:linear-gradient(140deg,#fff8da30,#d5d59b14);border:1px solid #fff8da50;box-shadow:inset 0 1px 12px #fff8da25;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* Correct chat metadata layout; Figma exports a clipped 1520px row. */
+.layer-2309-558{width:100%;padding:0}.layer-2309-560{width:100%}
+.layer-2430-162{min-height:140px}
+.faq-toggle{cursor:pointer}.faq-toggle:hover{color:#2832c9}
+#faq-dialog{width:min(90vw,550px);border:1px solid #cbd2e6;border-radius:24px;padding:28px;background:var(--paper);color:var(--blue);font-family:Montserrat,sans-serif;box-shadow:0 20px 60px #0003}
+#faq-dialog::backdrop{background:#060d3555;backdrop-filter:blur(4px)}#faq-dialog h2{font-size:22px;font-weight:500;margin:0 30px 16px 0}#faq-dialog p{font-size:16px;line-height:1.5}.close-dialog{position:absolute;top:12px;right:16px;background:none;font-size:28px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phone-card,.mobile-phone,.flip-inner{transition:none!important}}
