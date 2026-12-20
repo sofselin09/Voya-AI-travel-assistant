@@ -36,12 +36,26 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
 // Reveal on downward scroll; keep the finished composition on the way back up.
 const replayTimers = new Map();
+const entranceTimers = new Map();
 let visibilityFrame = 0;
 let lastScrollTop = window.scrollY;
 let scrollDirection = 1;
 function cancelReplay(carousel) {
   if (replayTimers.has(carousel)) clearTimeout(replayTimers.get(carousel));
   replayTimers.delete(carousel);
+}
+function cancelEntrance(carousel) {
+  if (entranceTimers.has(carousel)) clearTimeout(entranceTimers.get(carousel));
+  entranceTimers.delete(carousel);
+}
+function visibility(carousel) {
+  const cards = carousel.getBoundingClientRect();
+  const scene = carousel.closest('.scene').getBoundingClientRect();
+  const h = window.innerHeight;
+  const fraction = r => r.height && r.width
+    ? Math.max(0, Math.min(h, r.bottom) - Math.max(0, r.top)) / Math.min(r.height, h)
+    : 0;
+  return {cards, scene, phonesVisible:fraction(cards), sceneVisible:fraction(scene)};
 }
 function checkCarousels() {
   visibilityFrame = 0;
@@ -50,25 +64,35 @@ function checkCarousels() {
   lastScrollTop = y;
   for (const carousel of carousels) {
     if (replayTimers.has(carousel)) continue;
-    const r = carousel.getBoundingClientRect();
+    const {cards, phonesVisible, sceneVisible} = visibility(carousel);
     const h = window.innerHeight;
-    if (!r.width || !r.height) continue;
-    if (reduced.matches) {
-      carousel.classList.add('revealed');
+    if (!cards.width || !cards.height || cards.top >= h) {
+      cancelEntrance(carousel);
+      carousel.classList.remove('revealed', 'interacted', 'manual-reveal', 'gathering', 'instant');
       continue;
     }
-    const visible = Math.max(0, Math.min(h, r.bottom) - Math.max(0, r.top)) /
-      Math.min(r.height, h);
-    // Reset only above the section. Scrolling upwards into it does not replay.
-    if (r.top >= h) {
-      carousel.classList.remove('revealed', 'interacted', 'manual-reveal', 'gathering', 'instant');
-    } else if (visible >= .83 && !carousel.classList.contains('revealed')) {
-      if (scrollDirection > 0) {
-        carousel.classList.remove('instant');
-        carousel.classList.add('revealed');
-      } else {
+    if (carousel.classList.contains('revealed')) {
+      cancelEntrance(carousel);
+      continue;
+    }
+    // Wait until both the whole phone arrangement and practically the whole
+    // section are on screen. Then give the eye a moment to see the stack.
+    if (phonesVisible >= .96 && sceneVisible >= .89) {
+      if (scrollDirection > 0 && !entranceTimers.has(carousel)) {
+        entranceTimers.set(carousel, setTimeout(() => {
+          entranceTimers.delete(carousel);
+          const v = visibility(carousel);
+          if (v.phonesVisible >= .92 && v.sceneVisible >= .85 &&
+              !carousel.classList.contains('revealed') && !replayTimers.has(carousel)) {
+            carousel.classList.remove('instant');
+            carousel.classList.add('revealed');
+          }
+        }, 480));
+      } else if (scrollDirection < 0 && !entranceTimers.has(carousel)) {
         carousel.classList.add('instant', 'revealed');
       }
+    } else if (phonesVisible < .92 || sceneVisible < .85) {
+      cancelEntrance(carousel);
     }
   }
 }
@@ -89,6 +113,7 @@ desktopCarousel.setAttribute('tabindex', '0');
 desktopCarousel.setAttribute('aria-label', 'Повторить анимацию экранов');
 desktopCarousel.title = 'Нажмите, чтобы повторить анимацию';
 function replayCarousel(carousel) {
+  cancelEntrance(carousel);
   cancelReplay(carousel);
   carousel.classList.remove('instant', 'interacted');
   carousel.classList.add('manual-reveal', 'gathering');
@@ -130,6 +155,7 @@ for (const button of [...mobilePhones, ...dots]) {
     if (button.classList.contains('mobile-phone') && index === current) {
       replayCarousel(carousel);
     } else {
+      cancelEntrance(carousel);
       cancelReplay(carousel);
       carousel.classList.remove('gathering', 'manual-reveal', 'instant');
       carousel.classList.add('interacted', 'revealed');
@@ -144,6 +170,7 @@ mobileCarousel.addEventListener('touchend', e => {
   if(touchX === null) return;
   const delta = e.changedTouches[0].clientX - touchX;
   if(Math.abs(delta) > 40) {
+    cancelEntrance(mobileCarousel);
     cancelReplay(mobileCarousel);
     mobileCarousel.classList.remove('gathering', 'manual-reveal', 'instant');
     mobileCarousel.classList.add('interacted', 'revealed');
