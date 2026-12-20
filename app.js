@@ -34,29 +34,76 @@ window.visualViewport?.addEventListener('resize', resize, {passive: true});
 widthQuery.addEventListener('change', resize);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
-// Launch the app-switcher when a meaningful portion of the screens is visible.
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.isIntersecting && entry.intersectionRatio >= .35) {
-      entry.target.classList.add('revealed');
-    } else if (!entry.isIntersecting) {
-      // Reset only once completely off-screen, so the entrance can replay.
-      entry.target.classList.remove('revealed', 'interacted');
-    }
-  }
-}, {threshold: [0, .35]});
-for (const carousel of carousels) {
-  if (reduced.matches) carousel.classList.add('revealed');
-  else observer.observe(carousel);
+// Measure actual screen visibility, independently of IntersectionObserver/zoom
+// behavior. Wait until almost the entire app-switcher is visible.
+const revealTimers = new Map();
+let visibilityFrame = 0;
+function cancelReveal(carousel) {
+  if (revealTimers.has(carousel)) clearTimeout(revealTimers.get(carousel));
+  revealTimers.delete(carousel);
 }
-reduced.addEventListener('change', () => {
+function visibleFraction(carousel) {
+  const r = carousel.getBoundingClientRect();
+  const h = window.innerHeight;
+  if (!r.width || !r.height) return 0;
+  return Math.max(0, Math.min(h, r.bottom) - Math.max(0, r.top)) /
+    Math.min(r.height, h);
+}
+function checkCarousels() {
+  visibilityFrame = 0;
   for (const carousel of carousels) {
     if (reduced.matches) {
+      cancelReveal(carousel);
       carousel.classList.add('revealed');
-      observer.unobserve(carousel);
-    } else {
-      observer.observe(carousel);
+      continue;
     }
+    const visible = visibleFraction(carousel);
+    if (visible < .02) {
+      cancelReveal(carousel);
+      carousel.classList.remove('revealed', 'interacted', 'manual-reveal');
+    } else if (visible >= .90 && !carousel.classList.contains('revealed') &&
+        !revealTimers.has(carousel)) {
+      revealTimers.set(carousel, setTimeout(() => {
+        revealTimers.delete(carousel);
+        if (visibleFraction(carousel) >= .85) carousel.classList.add('revealed');
+      }, 270));
+    } else if (visible < .85) {
+      cancelReveal(carousel);
+    }
+  }
+}
+function queueVisibilityCheck() {
+  if (!visibilityFrame) visibilityFrame = requestAnimationFrame(checkCarousels);
+}
+window.addEventListener('scroll', queueVisibilityCheck, {passive:true});
+window.addEventListener('resize', queueVisibilityCheck, {passive:true});
+window.addEventListener('load', queueVisibilityCheck);
+window.addEventListener('pageshow', queueVisibilityCheck);
+window.visualViewport?.addEventListener('resize', queueVisibilityCheck, {passive:true});
+reduced.addEventListener('change', queueVisibilityCheck);
+queueVisibilityCheck();
+// The desktop stack is also an accessible replay target, including when
+// system motion reduction prevents automatic animation.
+const desktopCarousel = document.querySelector('.desktop-carousel');
+desktopCarousel.setAttribute('role', 'button');
+desktopCarousel.setAttribute('tabindex', '0');
+desktopCarousel.setAttribute('aria-label', 'Повторить анимацию экранов');
+desktopCarousel.title = 'Нажмите, чтобы повторить анимацию';
+function replayDesktop() {
+  cancelReveal(desktopCarousel);
+  desktopCarousel.classList.remove('revealed', 'manual-reveal');
+  desktopCarousel.classList.add('manual-reveal');
+  // Force the starting pose to render before restarting the CSS animation.
+  void desktopCarousel.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    desktopCarousel.classList.add('revealed');
+  }));
+}
+desktopCarousel.addEventListener('click', replayDesktop);
+desktopCarousel.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    replayDesktop();
   }
 });
 const mobilePhones = [...document.querySelectorAll('.mobile-phone')];
