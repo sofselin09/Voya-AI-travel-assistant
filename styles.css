@@ -155,3 +155,30 @@
 .js .scene-faq.faq-revealed:not(.faq-instant) :is(.layer-2309-638,.layer-2309-642,.layer-2309-646,.layer-2309-650,.layer-2309-654,.layer-2309-807,.layer-2309-809,.layer-2302-238,.layer-2302-234,.layer-2309-816,.layer-2309-817,.layer-2309-819,.layer-2309-821,.layer-2309-823,.layer-2309-825,.layer-2309-827) {
   transition:opacity 520ms ease var(--faq-delay,0ms), transform 520ms cubic-bezier(.22,.61,.36,1) var(--faq-delay,0ms);
 }
+
+/* Demo registration: an independent dialog, preserving the landing-page layout. */
+#demo-dialog{position:fixed;inset:0;width:min(440px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #d5ddec;border-radius:28px;background:var(--paper);color:var(--blue);font-family:Montserrat,sans-serif;box-shadow:0 22px 80px #09142b45;overflow:auto}
+#demo-dialog::backdrop{background:#101f3655;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#demo-dialog[open]{animation:demo-in .28s cubic-bezier(.2,.7,.25,1)}
+@keyframes demo-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.demo-modal-content{position:relative;padding:32px;display:flex;flex-direction:column;gap:14px}
+.demo-close{position:absolute;top:10px;right:14px;width:34px;height:34px;border-radius:50%;padding:0;font-family:Arial,sans-serif;font-size:26px;line-height:1;background:transparent;color:var(--blue)}
+.demo-close:hover{background:#e8eef8}
+.demo-wordmark{font-family:"Playfair Display",serif;font-size:27px;font-weight:600}
+#demo-title{font-size:27px;line-height:1.16;font-weight:500;max-width:340px}
+#demo-description{font-size:15px;line-height:1.5;color:#273c79}
+#demo-form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+#demo-form label{font-size:13px;font-weight:500}
+#demo-phone{width:100%;height:52px;padding:0 15px;border:1px solid #b5bfd7;border-radius:12px;background:#fff;font:400 16px Montserrat,sans-serif;color:var(--blue)}
+#demo-phone:focus{outline:2px solid #425ba8;outline-offset:1px}
+#demo-phone[aria-invalid=true]{border-color:#a42d38}
+.demo-error{font-size:12px;line-height:1.4;color:#a42d38}
+.demo-submit{width:100%;min-height:48px;padding:11px 15px;border-radius:24px;color:#fff8da;background:var(--blue);font-size:15px;font-weight:500;margin-top:8px}
+.demo-submit:hover{background:#2832a5}
+.demo-privacy{font-size:11px;line-height:1.5;color:#536180}
+#demo-success{display:flex;flex-direction:column;gap:15px;margin-top:10px}
+#demo-success-message{font-size:15px;line-height:1.5}
+.demo-check{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:26px;background:#e1fec6;color:#2b6228}
+#demo-dialog [hidden]{display:none!important}
+@media(max-width:450px){.demo-modal-content{padding:26px 22px}.demo-wordmark{font-size:24px}#demo-title{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#demo-dialog[open]{animation:none}}

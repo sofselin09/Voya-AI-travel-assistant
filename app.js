@@ -354,11 +354,91 @@ for (const card of document.querySelectorAll('.flip-card')) {
     card.querySelector('.flip-back').setAttribute('aria-hidden', !flipped);
   });
 }
-for (const button of document.querySelectorAll('.demo-button')) {
-  button.addEventListener('click', () => {
-    (widthQuery.matches ? mobile : desktop).querySelector('.scene-chat').scrollIntoView({behavior:reduced.matches?'auto':'smooth'});
-  });
+// Demo registration modal. No phone numbers are stored or sent in prototype mode.
+const demoDialog = document.querySelector('#demo-dialog');
+const demoForm = document.querySelector('#demo-form');
+const demoPhone = document.querySelector('#demo-phone');
+const demoError = document.querySelector('#demo-phone-error');
+const demoSuccess = document.querySelector('#demo-success');
+let demoSource = '';
+// Add the authorized analytics property/counter here when supplied.
+// Only anonymous interaction events are emitted; never send a phone number.
+const demoAnalytics = { ga4: '', metrika: '' };
+function loadDemoAnalyticsScript(src) {
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = src;
+  document.head.appendChild(script);
 }
+function initDemoAnalytics() {
+  if (/^G-[A-Z0-9]+$/.test(demoAnalytics.ga4)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    window.gtag('js',new Date());
+    window.gtag('config',demoAnalytics.ga4,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+    loadDemoAnalyticsScript('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(demoAnalytics.ga4));
+  }
+  if (/^\d+$/.test(demoAnalytics.metrika)) {
+    window.ym = window.ym || function(){(window.ym.a=window.ym.a||[]).push(arguments)};
+    window.ym.l = Date.now();
+    window.ym(Number(demoAnalytics.metrika),'init',{clickmap:false,trackLinks:false,accurateTrackBounce:false,webvisor:false});
+    loadDemoAnalyticsScript('https://mc.yandex.ru/metrika/tag.js');
+  }
+}
+initDemoAnalytics();
+const demoEventNames = new Set(['demo_open','demo_form_submit']);
+function trackDemoEvent(name, source) {
+  if (!demoEventNames.has(name)) return;
+  const data = {placement:source, mode:'prototype', device:widthQuery.matches?'mobile':'desktop'};
+  window.dispatchEvent(new CustomEvent('voya:demo-event',{detail:{event:name,...data}}));
+  if (demoAnalytics.ga4 && typeof window.gtag === 'function') {
+    window.gtag('event', name, data);
+  }
+  if (demoAnalytics.metrika && typeof window.ym === 'function') {
+    window.ym(Number(demoAnalytics.metrika), 'reachGoal', name, data);
+  }
+}
+function openDemo(button) {
+  if (demoDialog.open) return;
+  demoSource = button.closest('.scene-final') ? 'footer' : 'hero';
+  demoForm.reset();
+  demoForm.hidden = false;
+  demoSuccess.hidden = true;
+  demoError.hidden = true;
+  demoPhone.removeAttribute('aria-invalid');
+  demoDialog.showModal();
+  demoPhone.focus();
+  trackDemoEvent('demo_open',demoSource);
+}
+for (const button of document.querySelectorAll('.demo-button')) {
+  button.setAttribute('aria-haspopup','dialog');
+  button.addEventListener('click', () => openDemo(button));
+}
+demoPhone.addEventListener('input', () => {
+  demoError.hidden = true;
+  demoPhone.removeAttribute('aria-invalid');
+});
+demoForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (demoForm.hidden) return;
+  const phone = demoPhone.value.trim().replace(/[\s().-]/g,'');
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    demoError.textContent = 'Введи номер с международным кодом страны, начиная с +.';
+    demoError.hidden = false;
+    demoPhone.setAttribute('aria-invalid','true');
+    demoPhone.focus();
+    return;
+  }
+  trackDemoEvent('demo_form_submit',demoSource);
+  demoForm.reset();
+  demoForm.hidden = true;
+  demoSuccess.hidden = false;
+  document.querySelector('#demo-done').focus();
+});
+demoDialog.querySelector('.demo-close').addEventListener('click',()=>demoDialog.close());
+document.querySelector('#demo-done').addEventListener('click',()=>demoDialog.close());
+demoDialog.addEventListener('click',e=>{if(e.target===demoDialog)demoDialog.close()});
+demoDialog.addEventListener('close',()=>{demoForm.reset();demoError.hidden=true;demoPhone.removeAttribute('aria-invalid')});
 const faq = [
  ['Что такое VOYA?', 'VOYA — AI-ассистент для планирования путешествий, который помогает организовать поездку, проверить важные детали и собрать всю информацию в одном месте.'],
  ['VOYA бронирует билеты и отели?', 'Нет. VOYA помогает находить подходящие варианты, анализировать их и планировать поездку. Бронирование осуществляется на сайтах соответствующих сервисов.'],
