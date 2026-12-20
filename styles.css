@@ -111,3 +111,27 @@
   transition:opacity 380ms ease calc(var(--feature-delay,0ms) + 500ms),
     transform 380ms cubic-bezier(.22,.61,.36,1) calc(var(--feature-delay,0ms) + 500ms);
 }
+
+/* Window sequence: the original glass cards and dashed connectors enter
+   left to right; the mobile layout uses the existing vertical order. */
+.scene-steps :is(.layer-2309-615,.layer-2309-792){--step-delay:0ms}
+.scene-steps .layer-2309-629{--step-delay:600ms}
+.scene-steps .layer-2309-619{--step-delay:960ms}
+.scene-steps .layer-2309-631{--step-delay:1560ms}
+.scene-steps .layer-2309-623{--step-delay:1920ms}
+.scene-steps .layer-2309-796{--step-delay:620ms}
+.scene-steps .layer-2309-800{--step-delay:1240ms}
+.js .scene-steps:not(.steps-revealed) :is(.layer-2309-615,.layer-2309-619,.layer-2309-623) {
+  opacity:0; transform:translateX(-18px);
+}
+.js .scene-steps:not(.steps-revealed) :is(.layer-2309-792,.layer-2309-796,.layer-2309-800) {
+  opacity:0; transform:translateY(14px);
+}
+.js .scene-steps :is(.layer-2309-629,.layer-2309-631) img {clip-path:inset(-2px 0% -2px 0)}
+.js .scene-steps:not(.steps-revealed) :is(.layer-2309-629,.layer-2309-631) img {clip-path:inset(-2px 100% -2px 0)}
+.js .scene-steps.steps-revealed:not(.steps-instant) :is(.layer-2309-615,.layer-2309-619,.layer-2309-623,.layer-2309-792,.layer-2309-796,.layer-2309-800) {
+  transition:opacity 550ms ease var(--step-delay,0ms), transform 550ms cubic-bezier(.22,.61,.36,1) var(--step-delay,0ms);
+}
+.js .scene-steps.steps-revealed:not(.steps-instant) :is(.layer-2309-629,.layer-2309-631) img {
+  transition:clip-path 320ms linear var(--step-delay,0ms);
+}
