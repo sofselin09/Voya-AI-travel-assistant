@@ -34,41 +34,41 @@ window.visualViewport?.addEventListener('resize', resize, {passive: true});
 widthQuery.addEventListener('change', resize);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
-// Measure actual screen visibility, independently of IntersectionObserver/zoom
-// behavior. Wait until almost the entire app-switcher is visible.
-const revealTimers = new Map();
+// Reveal on downward scroll; keep the finished composition on the way back up.
+const replayTimers = new Map();
 let visibilityFrame = 0;
-function cancelReveal(carousel) {
-  if (revealTimers.has(carousel)) clearTimeout(revealTimers.get(carousel));
-  revealTimers.delete(carousel);
-}
-function visibleFraction(carousel) {
-  const r = carousel.getBoundingClientRect();
-  const h = window.innerHeight;
-  if (!r.width || !r.height) return 0;
-  return Math.max(0, Math.min(h, r.bottom) - Math.max(0, r.top)) /
-    Math.min(r.height, h);
+let lastScrollTop = window.scrollY;
+let scrollDirection = 1;
+function cancelReplay(carousel) {
+  if (replayTimers.has(carousel)) clearTimeout(replayTimers.get(carousel));
+  replayTimers.delete(carousel);
 }
 function checkCarousels() {
   visibilityFrame = 0;
+  const y = window.scrollY;
+  if (Math.abs(y - lastScrollTop) > .1) scrollDirection = y > lastScrollTop ? 1 : -1;
+  lastScrollTop = y;
   for (const carousel of carousels) {
+    if (replayTimers.has(carousel)) continue;
+    const r = carousel.getBoundingClientRect();
+    const h = window.innerHeight;
+    if (!r.width || !r.height) continue;
     if (reduced.matches) {
-      cancelReveal(carousel);
       carousel.classList.add('revealed');
       continue;
     }
-    const visible = visibleFraction(carousel);
-    if (visible < .02) {
-      cancelReveal(carousel);
-      carousel.classList.remove('revealed', 'interacted', 'manual-reveal');
-    } else if (visible >= .90 && !carousel.classList.contains('revealed') &&
-        !revealTimers.has(carousel)) {
-      revealTimers.set(carousel, setTimeout(() => {
-        revealTimers.delete(carousel);
-        if (visibleFraction(carousel) >= .85) carousel.classList.add('revealed');
-      }, 270));
-    } else if (visible < .85) {
-      cancelReveal(carousel);
+    const visible = Math.max(0, Math.min(h, r.bottom) - Math.max(0, r.top)) /
+      Math.min(r.height, h);
+    // Reset only above the section. Scrolling upwards into it does not replay.
+    if (r.top >= h) {
+      carousel.classList.remove('revealed', 'interacted', 'manual-reveal', 'gathering', 'instant');
+    } else if (visible >= .83 && !carousel.classList.contains('revealed')) {
+      if (scrollDirection > 0) {
+        carousel.classList.remove('instant');
+        carousel.classList.add('revealed');
+      } else {
+        carousel.classList.add('instant', 'revealed');
+      }
     }
   }
 }
@@ -82,28 +82,28 @@ window.addEventListener('pageshow', queueVisibilityCheck);
 window.visualViewport?.addEventListener('resize', queueVisibilityCheck, {passive:true});
 reduced.addEventListener('change', queueVisibilityCheck);
 queueVisibilityCheck();
-// The desktop stack is also an accessible replay target, including when
-// system motion reduction prevents automatic animation.
+// Replay from the current pose: smoothly gather the screens, then fan out again.
 const desktopCarousel = document.querySelector('.desktop-carousel');
 desktopCarousel.setAttribute('role', 'button');
 desktopCarousel.setAttribute('tabindex', '0');
 desktopCarousel.setAttribute('aria-label', 'Повторить анимацию экранов');
 desktopCarousel.title = 'Нажмите, чтобы повторить анимацию';
-function replayDesktop() {
-  cancelReveal(desktopCarousel);
-  desktopCarousel.classList.remove('revealed', 'manual-reveal');
-  desktopCarousel.classList.add('manual-reveal');
-  // Force the starting pose to render before restarting the CSS animation.
-  void desktopCarousel.offsetWidth;
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    desktopCarousel.classList.add('revealed');
-  }));
+function replayCarousel(carousel) {
+  cancelReplay(carousel);
+  carousel.classList.remove('instant', 'interacted');
+  carousel.classList.add('manual-reveal', 'gathering');
+  carousel.classList.remove('revealed');
+  replayTimers.set(carousel, setTimeout(() => {
+    replayTimers.delete(carousel);
+    carousel.classList.remove('gathering');
+    carousel.classList.add('revealed');
+  }, 780));
 }
-desktopCarousel.addEventListener('click', replayDesktop);
+desktopCarousel.addEventListener('click', () => replayCarousel(desktopCarousel));
 desktopCarousel.addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
-    replayDesktop();
+    replayCarousel(desktopCarousel);
   }
 });
 const mobilePhones = [...document.querySelectorAll('.mobile-phone')];
@@ -125,8 +125,16 @@ function selectPhone(index) {
 selectPhone(2);
 for (const button of [...mobilePhones, ...dots]) {
   button.addEventListener('click', () => {
-    document.querySelector('.mobile-carousel').classList.add('interacted', 'revealed');
-    selectPhone(Number(button.dataset.index));
+    const carousel = document.querySelector('.mobile-carousel');
+    const index = Number(button.dataset.index);
+    if (button.classList.contains('mobile-phone') && index === current) {
+      replayCarousel(carousel);
+    } else {
+      cancelReplay(carousel);
+      carousel.classList.remove('gathering', 'manual-reveal', 'instant');
+      carousel.classList.add('interacted', 'revealed');
+      selectPhone(index);
+    }
   });
 }
 const mobileCarousel = document.querySelector('.mobile-carousel');
@@ -136,6 +144,8 @@ mobileCarousel.addEventListener('touchend', e => {
   if(touchX === null) return;
   const delta = e.changedTouches[0].clientX - touchX;
   if(Math.abs(delta) > 40) {
+    cancelReplay(mobileCarousel);
+    mobileCarousel.classList.remove('gathering', 'manual-reveal', 'instant');
     mobileCarousel.classList.add('interacted', 'revealed');
     selectPhone(current + (delta < 0 ? 1 : -1));
   }
