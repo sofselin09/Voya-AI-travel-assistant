@@ -34,6 +34,8 @@ window.visualViewport?.addEventListener('resize', resize, {passive: true});
 widthQuery.addEventListener('change', resize);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
+const chatScenes = document.querySelectorAll('.scene-chat');
+const chatTimers = new Map();
 // Reveal on downward scroll; keep the finished composition on the way back up.
 const replayTimers = new Map();
 const entranceTimers = new Map();
@@ -93,6 +95,42 @@ function checkCarousels() {
       }
     } else if (phonesVisible < .92 || sceneVisible < .85) {
       cancelEntrance(carousel);
+    }
+  }
+  checkChatScenes();
+}
+// Reveal the chat in three timed stages after the background enters view.
+// The final state is preserved when returning upward, just like the tabs scene.
+function cancelChatEntrance(scene) {
+  if (chatTimers.has(scene)) clearTimeout(chatTimers.get(scene));
+  chatTimers.delete(scene);
+}
+function checkChatScenes() {
+  for (const scene of chatScenes) {
+    const v = visibility(scene);
+    if (!v.scene.width || !v.scene.height || v.scene.top >= window.innerHeight) {
+      cancelChatEntrance(scene);
+      scene.classList.remove('chat-revealed', 'chat-instant');
+      continue;
+    }
+    if (scene.classList.contains('chat-revealed')) {
+      cancelChatEntrance(scene);
+      continue;
+    }
+    if (v.sceneVisible >= .89) {
+      if (scrollDirection > 0 && !chatTimers.has(scene)) {
+        chatTimers.set(scene, setTimeout(() => {
+          chatTimers.delete(scene);
+          if (visibility(scene).sceneVisible >= .85) {
+            scene.classList.remove('chat-instant');
+            scene.classList.add('chat-revealed');
+          }
+        }, 380));
+      } else if (scrollDirection < 0 && !chatTimers.has(scene)) {
+        scene.classList.add('chat-instant', 'chat-revealed');
+      }
+    } else if (v.sceneVisible < .85) {
+      cancelChatEntrance(scene);
     }
   }
 }
