@@ -4,7 +4,7 @@ const desktop = document.querySelector('.desktop');
 const mobile = document.querySelector('.mobile');
 const widthQuery = matchMedia('(max-width: 767px)');
 // Fit the whole Figma scene inside the available browser viewport.
-// Preserve the fitted scene height; expand horizontally to the viewport edges.
+// Use a uniform scale; only the scene canvas grows to fill the viewport.
 function resize() {
   const isMobile = widthQuery.matches;
   const baseWidth = isMobile ? 390 : 1440;
@@ -17,8 +17,16 @@ function resize() {
   const scale = Math.min(viewportWidth / baseWidth, viewportHeight / baseHeight);
   if (scale > 0) {
     root.style.setProperty('--scale', String(scale));
-    root.style.setProperty('--stretch-x', String(viewportWidth / (baseWidth * scale)));
+    root.style.setProperty('--scene-width', (viewportWidth / scale) + 'px');
+    root.style.setProperty('--extra', Math.max(0, (viewportWidth / scale - baseWidth) / 2) + 'px');
   }
+}
+// Center the original design inside each full-bleed scene.
+for (const scene of document.querySelectorAll('.scene')) {
+  const content = document.createElement('div');
+  content.className = 'scene-content';
+  content.append(...scene.childNodes);
+  scene.append(content);
 }
 resize();
 window.addEventListener('resize', resize, {passive: true});

@@ -1,6 +1,6 @@
-:root{--blue:#020976;--paper:#f9fcff;--cream:#fff8da;--scale:1;--stretch-x:1;color:var(--blue);font-family:Montserrat,sans-serif}
+:root{--blue:#020976;--paper:#f9fcff;--cream:#fff8da;--scale:1;--extra:0px;color:var(--blue);font-family:Montserrat,sans-serif}
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:var(--paper);overflow-x:clip}p,h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px solid #2832c9;outline-offset:4px}img{vertical-align:middle}
-.layout{width:1440px;zoom:var(--scale);margin:0 auto;transform:scaleX(var(--stretch-x));transform-origin:center top}.layout.mobile{display:none;width:390px}.scene{position:relative;overflow:hidden;width:100%;height:1024px;isolation:isolate}.mobile .scene{height:841.375px}.demo-button:hover{box-shadow:0 3px 18px #fff8da66}.scene-hero a:hover{text-decoration:underline;text-underline-offset:4px}
+.layout{--design-width:1440px;width:var(--scene-width,var(--design-width));zoom:var(--scale);margin:0 auto}.layout.mobile{display:none;--design-width:390px}.scene{position:relative;overflow:hidden;width:100%;height:1024px;isolation:isolate}.mobile .scene{height:841.375px}.demo-button:hover{box-shadow:0 3px 18px #fff8da66}.scene-hero a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:767px){.layout.desktop{display:none}.layout.mobile{display:block}}
 /* Preserve the Figma layout while animating the five device layers. */
 .desktop-carousel .phone-card{transition:left 1.05s cubic-bezier(.16,1,.3,1),transform 1.05s cubic-bezier(.16,1,.3,1),opacity .4s;transition-delay:var(--delay);will-change:transform,left;z-index:calc(5 - max(calc(var(--i) - 2),calc(2 - var(--i))))}
@@ -33,10 +33,27 @@
 #faq-dialog::backdrop{background:#060d3555;backdrop-filter:blur(4px)}#faq-dialog h2{font-size:22px;font-weight:500;margin:0 30px 16px 0}#faq-dialog p{font-size:16px;line-height:1.5}.close-dialog{position:absolute;top:12px;right:16px;background:none;font-size:28px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phone-card,.mobile-phone,.flip-inner{transition:none!important}}
 
-/* Keep typography and selected foreground components naturally proportioned
-   while expanding the scene and its background to the full viewport width. */
-.layout{--natural-x:calc(1 / var(--stretch-x))}
-.scene > p,.scene-faq > div:not([data-name]),.layer-2309-498,.layer-2309-700{scale:var(--natural-x) 1;transform-origin:left center}
-.scene-tabs > p,.scene-final > p,.demo-button,.layer-2309-485,.layer-2309-694,.layer-2309-636,.layer-2309-805,.desktop-carousel .phone-card,.mobile-phone{scale:var(--natural-x) 1;transform-origin:center}
-.scene-chat :is(.layer-2395-123,.layer-2395-122,.layer-2430-162,.layer-2430-157),.scene-steps :is(.layer-2309-615,.layer-2309-619,.layer-2309-623,.layer-2309-792,.layer-2309-796,.layer-2309-800){scale:var(--natural-x) 1;transform-origin:center}
-.layer-2309-475,.layer-2309-693{scale:var(--natural-x) 1;transform-origin:left center}
+
+/* Uniform scaling for every foreground layer, full-bleed backgrounds only. */
+.scene-content{position:relative;width:var(--design-width);height:100%;margin-inline:auto}
+.scene{width:100%;overflow:hidden}
+.layout .scene-content{isolation:isolate}
+/* Full-width background photos maintain their own aspect ratio (cover). */
+.desktop .layer-2309-469{width:max(1506px,var(--scene-width,1440px));left:50%;translate:-50% 0}
+.desktop .layer-2395-121{width:max(2456px,calc(var(--scene-width,1440px) + 450px));left:501px;translate:-50% 0}
+.desktop .layer-2309-613{width:max(1537px,var(--scene-width,1440px));left:720.5px;translate:-50% 0}
+.desktop .layer-2309-669{width:max(1440px,var(--scene-width,1440px));left:50%;translate:-50% 0}
+/* Extend the dark overlay, not its airplane-window cutout. */
+.layer-2309-471,.layer-2309-681{box-shadow:0 0 0 10000px rgba(0,0,0,.55)}
+.mobile .layer-2309-679{width:max(1281px,var(--scene-width,390px));left:195.5px;translate:-50% 0}
+.mobile .layer-2429-152{width:var(--scene-width,390px);left:50%;translate:-50% 0}
+.mobile .layer-anon-mobile-23{width:auto;height:100%;left:calc(50% - 36px);translate:-50% 0;min-width:100%;object-fit:cover}
+.mobile .layer-2309-790{width:max(1565px,var(--scene-width,390px));left:458.5px;translate:-50% 0}
+.mobile .layer-2309-836{width:max(566px,var(--scene-width,390px));left:50%;translate:-50% 0}
+/* Allow navigation and hero copy to follow the desktop edges while retaining type sizes. */
+.desktop .layer-2309-475{left:calc(50px - var(--extra))}
+.desktop .layer-2309-477{left:calc(109px - var(--extra))}
+.desktop .layer-2393-112{left:calc(1236px + var(--extra))}
+.desktop .layer-2309-490{left:calc(50px - var(--extra))}
+.desktop .layer-2309-492{left:calc(121px - var(--extra))}
+.desktop .layer-2309-498{left:calc(1014px + var(--extra))}
