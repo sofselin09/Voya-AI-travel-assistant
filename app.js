@@ -4,7 +4,7 @@ const desktop = document.querySelector('.desktop');
 const mobile = document.querySelector('.mobile');
 const widthQuery = matchMedia('(max-width: 767px)');
 // Fit the whole Figma scene inside the available browser viewport.
-// Use the same uniform scale for both axes to preserve the design proportions.
+// Preserve the fitted scene height; expand horizontally to the viewport edges.
 function resize() {
   const isMobile = widthQuery.matches;
   const baseWidth = isMobile ? 390 : 1440;
@@ -15,7 +15,10 @@ function resize() {
     ? Math.min(window.innerHeight, window.visualViewport.height)
     : window.innerHeight;
   const scale = Math.min(viewportWidth / baseWidth, viewportHeight / baseHeight);
-  if (scale > 0) root.style.setProperty('--scale', String(scale));
+  if (scale > 0) {
+    root.style.setProperty('--scale', String(scale));
+    root.style.setProperty('--stretch-x', String(viewportWidth / (baseWidth * scale)));
+  }
 }
 resize();
 window.addEventListener('resize', resize, {passive: true});
