@@ -3,12 +3,24 @@ document.documentElement.classList.add('js');
 const desktop = document.querySelector('.desktop');
 const mobile = document.querySelector('.mobile');
 const widthQuery = matchMedia('(max-width: 767px)');
+// Fit the whole Figma scene inside the available browser viewport.
+// Use the same uniform scale for both axes to preserve the design proportions.
 function resize() {
-  const base = widthQuery.matches ? 390 : 1440;
-  document.documentElement.style.setProperty('--scale', document.documentElement.clientWidth / base);
+  const isMobile = widthQuery.matches;
+  const baseWidth = isMobile ? 390 : 1440;
+  const baseHeight = isMobile ? 841.375 : 1024;
+  const root = document.documentElement;
+  const viewportWidth = root.clientWidth;
+  const viewportHeight = window.visualViewport && Math.abs(window.visualViewport.scale - 1) < 0.01
+    ? Math.min(window.innerHeight, window.visualViewport.height)
+    : window.innerHeight;
+  const scale = Math.min(viewportWidth / baseWidth, viewportHeight / baseHeight);
+  if (scale > 0) root.style.setProperty('--scale', String(scale));
 }
 resize();
 window.addEventListener('resize', resize, {passive: true});
+window.visualViewport?.addEventListener('resize', resize, {passive: true});
+widthQuery.addEventListener('change', resize);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
 const observer = new IntersectionObserver(entries => {
