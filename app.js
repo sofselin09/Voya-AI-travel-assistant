@@ -36,6 +36,26 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
 const chatScenes = document.querySelectorAll('.scene-chat');
 const chatTimers = new Map();
+const featureScenes = document.querySelectorAll('.scene-features');
+const featureTimers = new Map();
+// Pair each original dashed-arrow asset with its original caption.
+const featurePairs = {
+  desktop: [[596,604],[598,606],[600,608],[602,610]],
+  mobile: [[774,775],[777,779],[781,783],[785,787]]
+};
+for (const scene of featureScenes) {
+  const pairs = featurePairs[scene.closest('.desktop') ? 'desktop' : 'mobile'];
+  pairs.forEach(([line,copy],i) => {
+    const arrow = scene.querySelector('.layer-2309-'+line);
+    const text = scene.querySelector('.layer-2309-'+copy);
+    if (arrow && text) {
+      arrow.classList.add('feature-line');
+      text.classList.add('feature-copy');
+      arrow.style.setProperty('--feature-delay', (i * 920) + 'ms');
+      text.style.setProperty('--feature-delay', (i * 920) + 'ms');
+    }
+  });
+}
 // Reveal on downward scroll; keep the finished composition on the way back up.
 const replayTimers = new Map();
 const entranceTimers = new Map();
@@ -98,6 +118,7 @@ function checkCarousels() {
     }
   }
   checkChatScenes();
+  checkFeatureScenes();
 }
 // Reveal the chat in three timed stages after the background enters view.
 // The final state is preserved when returning upward, just like the tabs scene.
@@ -131,6 +152,40 @@ function checkChatScenes() {
       }
     } else if (v.sceneVisible < .85) {
       cancelChatEntrance(scene);
+    }
+  }
+}
+// Reveal each arrow followed by its caption, top to bottom, on downward entry.
+function cancelFeatureEntrance(scene) {
+  if (featureTimers.has(scene)) clearTimeout(featureTimers.get(scene));
+  featureTimers.delete(scene);
+}
+function checkFeatureScenes() {
+  for (const scene of featureScenes) {
+    const v = visibility(scene);
+    if (!v.scene.width || !v.scene.height || v.scene.top >= window.innerHeight) {
+      cancelFeatureEntrance(scene);
+      scene.classList.remove('features-revealed', 'features-instant');
+      continue;
+    }
+    if (scene.classList.contains('features-revealed')) {
+      cancelFeatureEntrance(scene);
+      continue;
+    }
+    if (v.sceneVisible >= .89) {
+      if (scrollDirection > 0 && !featureTimers.has(scene)) {
+        featureTimers.set(scene,setTimeout(() => {
+          featureTimers.delete(scene);
+          if (visibility(scene).sceneVisible >= .85) {
+            scene.classList.remove('features-instant');
+            scene.classList.add('features-revealed');
+          }
+        }, 380));
+      } else if (scrollDirection < 0 && !featureTimers.has(scene)) {
+        scene.classList.add('features-instant', 'features-revealed');
+      }
+    } else if (v.sceneVisible < .85) {
+      cancelFeatureEntrance(scene);
     }
   }
 }

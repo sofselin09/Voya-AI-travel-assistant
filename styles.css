@@ -98,3 +98,16 @@
 .js .scene-chat.chat-revealed:not(.chat-instant) :is(.layer-2395-122,.layer-2430-162) {
   transition:opacity 700ms ease 1650ms, transform 700ms cubic-bezier(.22,.61,.36,1) 1650ms;
 }
+
+/* Features: keep the original suitcase, title and arrows, revealing each
+   dashed asset from left to right without changing its curve or dash spacing. */
+.js .scene-features .feature-line img {clip-path:inset(0 0% 0 0)}
+.js .scene-features:not(.features-revealed) .feature-line img {clip-path:inset(0 100% 0 0)}
+.js .scene-features:not(.features-revealed) .feature-copy {opacity:0;transform:translateX(-10px)}
+.js .scene-features.features-revealed:not(.features-instant) .feature-line img {
+  transition:clip-path 460ms linear var(--feature-delay,0ms);
+}
+.js .scene-features.features-revealed:not(.features-instant) .feature-copy {
+  transition:opacity 380ms ease calc(var(--feature-delay,0ms) + 500ms),
+    transform 380ms cubic-bezier(.22,.61,.36,1) calc(var(--feature-delay,0ms) + 500ms);
+}
