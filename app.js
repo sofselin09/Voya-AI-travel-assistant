@@ -364,6 +364,12 @@ let demoSource = '';
 // Add the authorized analytics property/counter here when supplied.
 // Only anonymous interaction events are emitted; never send a phone number.
 const demoAnalytics = { ga4: '', metrika: '115251897' };
+const analyticsConsentKey = 'voya-analytics-consent-v1';
+function readAnalyticsConsent() {
+  try { return localStorage.getItem(analyticsConsentKey); } catch { return null; }
+}
+let analyticsConsent = readAnalyticsConsent();
+let analyticsStarted = false;
 function loadDemoAnalyticsScript(src) {
   const script = document.createElement('script');
   script.async = true;
@@ -371,6 +377,8 @@ function loadDemoAnalyticsScript(src) {
   document.head.appendChild(script);
 }
 function initDemoAnalytics() {
+  if (analyticsConsent !== 'accepted' || analyticsStarted) return;
+  analyticsStarted = true;
   if (/^G-[A-Z0-9]+$/.test(demoAnalytics.ga4)) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
@@ -391,6 +399,7 @@ function trackDemoEvent(name, source) {
   if (!demoEventNames.has(name)) return;
   const data = {placement:source, mode:'prototype', device:widthQuery.matches?'mobile':'desktop'};
   window.dispatchEvent(new CustomEvent('voya:demo-event',{detail:{event:name,...data}}));
+  if (analyticsConsent !== 'accepted' || !analyticsStarted) return;
   if (demoAnalytics.ga4 && typeof window.gtag === 'function') {
     window.gtag('event', name, data);
   }
@@ -476,3 +485,54 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !mobileNav.hidden) { e.preventDefault(); setMobileMenu(false, true); }
 });
 widthQuery.addEventListener('change', () => setMobileMenu(false));
+
+// Consent: external analytics are opt-in, including on the first visit.
+const cookieBanner = document.querySelector('#cookie-banner');
+const cookieSettings = document.querySelector('#cookie-settings');
+const privacyDialog = document.querySelector('#privacy-dialog');
+function renderCookieChoice(open = false) {
+  cookieBanner.hidden = !open && (analyticsConsent === 'accepted' || analyticsConsent === 'rejected');
+}
+function setAnalyticsConsent(choice) {
+  const wasStarted = analyticsStarted;
+  analyticsConsent = choice;
+  try { localStorage.setItem(analyticsConsentKey, choice); } catch {}
+  renderCookieChoice();
+  if (choice === 'accepted') initDemoAnalytics();
+  else if (wasStarted) {
+    // Stop this counter and reload without its script. No future goals are sent.
+    if (demoAnalytics.metrika && typeof window.ym === 'function') {
+      window.ym(Number(demoAnalytics.metrika), 'destruct');
+    }
+    if (demoAnalytics.ga4) window['ga-disable-'+demoAnalytics.ga4] = true;
+    window.location.reload();
+  }
+}
+renderCookieChoice();
+document.querySelector('#cookie-accept').addEventListener('click', () => setAnalyticsConsent('accepted'));
+document.querySelector('#cookie-reject').addEventListener('click', () => setAnalyticsConsent('rejected'));
+cookieSettings.addEventListener('click', () => {
+  renderCookieChoice(true);
+  document.querySelector('#cookie-reject').focus();
+});
+document.querySelectorAll('[data-open-privacy]').forEach(button => {
+  button.addEventListener('click', () => privacyDialog.showModal());
+});
+privacyDialog.querySelector('.privacy-close').addEventListener('click', () => privacyDialog.close());
+privacyDialog.addEventListener('click', e => { if(e.target === privacyDialog) privacyDialog.close(); });
+window.addEventListener('storage', e => {
+  if (e.key === analyticsConsentKey && e.newValue !== analyticsConsent) {
+    analyticsConsent = e.newValue;
+    if (analyticsConsent === 'accepted') { renderCookieChoice(); initDemoAnalytics(); }
+    else if (analyticsStarted) {
+      if (demoAnalytics.metrika && typeof window.ym === 'function') window.ym(Number(demoAnalytics.metrika), 'destruct');
+      window.location.reload();
+    } else renderCookieChoice();
+  }
+});
+function updateFooterLinks() {
+  const layout = widthQuery.matches ? 'mobile' : 'desktop';
+  document.querySelectorAll('[data-footer-section]').forEach(a => { a.href = '#'+layout+'-'+a.dataset.footerSection; });
+}
+updateFooterLinks();
+widthQuery.addEventListener('change',updateFooterLinks);
