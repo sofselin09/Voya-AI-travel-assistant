@@ -363,7 +363,7 @@ const demoSuccess = document.querySelector('#demo-success');
 let demoSource = '';
 // Add the authorized analytics property/counter here when supplied.
 // Only anonymous interaction events are emitted; never send a phone number.
-const demoAnalytics = { ga4: '', metrika: '' };
+const demoAnalytics = { ga4: '', metrika: '115251897' };
 function loadDemoAnalyticsScript(src) {
   const script = document.createElement('script');
   script.async = true;
@@ -381,8 +381,8 @@ function initDemoAnalytics() {
   if (/^\d+$/.test(demoAnalytics.metrika)) {
     window.ym = window.ym || function(){(window.ym.a=window.ym.a||[]).push(arguments)};
     window.ym.l = Date.now();
-    window.ym(Number(demoAnalytics.metrika),'init',{clickmap:false,trackLinks:false,accurateTrackBounce:false,webvisor:false});
-    loadDemoAnalyticsScript('https://mc.yandex.ru/metrika/tag.js');
+    window.ym(Number(demoAnalytics.metrika),'init',{clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+    loadDemoAnalyticsScript('https://mc.yandex.ru/metrika/tag.js?id='+encodeURIComponent(demoAnalytics.metrika));
   }
 }
 initDemoAnalytics();
