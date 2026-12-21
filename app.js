@@ -279,7 +279,7 @@ queueVisibilityCheck();
 const desktopCarousel = document.querySelector('.desktop-carousel');
 desktopCarousel.setAttribute('role', 'button');
 desktopCarousel.setAttribute('tabindex', '0');
-desktopCarousel.setAttribute('aria-label', 'Повторить анимацию экранов');
+desktopCarousel.setAttribute('aria-label', 'Приложения для билетов, жилья, карт и бронирований — повторить анимацию экранов');
 desktopCarousel.title = 'Нажмите, чтобы повторить анимацию';
 function replayCarousel(carousel) {
   cancelEntrance(carousel);
@@ -455,3 +455,24 @@ document.querySelectorAll('.faq-toggle').forEach(el => {
 });
 dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+
+// Mobile menu: original hamburger becomes a real, keyboard-accessible navigation.
+const mobileMenuButton = document.querySelector('.mobile-menu-toggle');
+const mobileNav = document.querySelector('#mobile-nav');
+function setMobileMenu(open, restoreFocus = false) {
+  mobileNav.hidden = !open;
+  mobileMenuButton.setAttribute('aria-expanded', String(open));
+  mobileMenuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  if (restoreFocus) mobileMenuButton.focus();
+}
+mobileMenuButton.addEventListener('click', () => setMobileMenu(mobileNav.hidden));
+mobileNav.addEventListener('click', e => {
+  if (e.target.closest('a')) setMobileMenu(false, true);
+});
+document.addEventListener('click', e => {
+  if (!mobileNav.hidden && !mobileNav.contains(e.target) && !mobileMenuButton.contains(e.target)) setMobileMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !mobileNav.hidden) { e.preventDefault(); setMobileMenu(false, true); }
+});
+widthQuery.addEventListener('change', () => setMobileMenu(false));
