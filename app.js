@@ -33,6 +33,9 @@ window.addEventListener('resize', resize, {passive: true});
 window.visualViewport?.addEventListener('resize', resize, {passive: true});
 widthQuery.addEventListener('change', resize);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// Optional explicit motion preview for the project review, preserving the usual OS preference.
+const finalMotionPreview = new URLSearchParams(location.search).get('motion') === 'full';
+if (finalMotionPreview) document.documentElement.classList.add('final-motion-preview');
 // Open each full-bleed photo like a rounded camera frame as it enters the viewport.
 const photoScenes = document.querySelectorAll('.scene-hero,.scene-chat,.scene-steps,.scene-final');
 const yachtScenes = document.querySelectorAll('.scene-faq');
@@ -83,10 +86,11 @@ function updatePhotoFrames() {
       const progress = Math.max(0,Math.min(1,-track.top/travel));
       const opened = smoothFrame(progress/.74);
       const mobileScene = !!scene.closest('.mobile');
-      const zoomAmount = reduced.matches ? 0 : (mobileScene ? .48 : .86);
+      const still = reduced.matches && !finalMotionPreview;
+      const zoomAmount = still ? 0 : (mobileScene ? .48 : .86);
       scene.style.setProperty('--final-zoom',(1+zoomAmount*(1-opened)).toFixed(4));
-      scene.style.setProperty('--final-copy', (reduced.matches ? 1 : smoothFrame((progress-.48)/.26)).toFixed(4));
-      scene.style.setProperty('--final-action', (reduced.matches ? 1 : smoothFrame((progress-.66)/.22)).toFixed(4));
+      scene.style.setProperty('--final-copy', (still ? 1 : smoothFrame((progress-.48)/.26)).toFixed(4));
+      scene.style.setProperty('--final-action', (still ? 1 : smoothFrame((progress-.66)/.22)).toFixed(4));
     }
     // Keep the chat photo intact when it is in view; feather only on the way out.
     if (scene.classList.contains('scene-chat')) {
