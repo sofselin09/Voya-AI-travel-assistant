@@ -33,6 +33,23 @@ window.addEventListener('resize', resize, {passive: true});
 window.visualViewport?.addEventListener('resize', resize, {passive: true});
 widthQuery.addEventListener('change', resize);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// Open each full-bleed photo like a rounded camera frame as it enters the viewport.
+const photoScenes = document.querySelectorAll('.scene-hero,.scene-chat,.scene-steps,.scene-final');
+photoScenes.forEach(scene => scene.classList.add('scene-photo'));
+const smoothFrame = value => { const t = Math.max(0, Math.min(1,value)); return t*t*(3-2*t); };
+function updatePhotoFrames() {
+  const h = window.innerHeight;
+  for (const scene of photoScenes) {
+    const r = scene.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const distance = Math.min(h,r.height)*.34;
+    // Keep the opening hero full-bleed; later scenes gently open and close with scroll.
+    const enter = scene.classList.contains('scene-hero') ? 1 : smoothFrame((h-r.top)/distance);
+    const leave = smoothFrame(r.bottom/distance);
+    const frame = reduced.matches ? 0 : 1-Math.min(enter,leave);
+    scene.style.setProperty('--photo-frame',frame.toFixed(4));
+  }
+}
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
 const chatScenes = document.querySelectorAll('.scene-chat');
 const chatTimers = new Map();
@@ -85,6 +102,7 @@ function visibility(carousel) {
 }
 function checkCarousels() {
   visibilityFrame = 0;
+  updatePhotoFrames();
   const y = window.scrollY;
   if (Math.abs(y - lastScrollTop) > .1) scrollDirection = y > lastScrollTop ? 1 : -1;
   lastScrollTop = y;
