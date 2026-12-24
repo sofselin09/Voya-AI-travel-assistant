@@ -68,6 +68,18 @@ function updatePhotoFrames() {
       const zoomAmount = reduced.matches ? (mobileScene ? .15 : .26) : (mobileScene ? .32 : .66);
       scene.style.setProperty('--train-zoom',(1+zoomAmount*(1-opened)).toFixed(4));
     }
+    // The closing ferry window uses the same scroll-linked camera pullback.
+    // The copy and CTA follow the view, independent of the photo's transform.
+    if (scene.classList.contains('scene-final')) {
+      const extent = Math.min(h,r.height);
+      const entry = Math.max(0,Math.min(1,(h-r.top)/extent));
+      const opened = smoothFrame(entry/.86);
+      const mobileScene = !!scene.closest('.mobile');
+      const zoomAmount = reduced.matches ? 0 : (mobileScene ? .32 : .80);
+      scene.style.setProperty('--final-zoom',(1+zoomAmount*(1-opened)).toFixed(4));
+      scene.style.setProperty('--final-copy', (reduced.matches ? 1 : smoothFrame((entry-.72)/.24)).toFixed(4));
+      scene.style.setProperty('--final-action', (reduced.matches ? 1 : smoothFrame((entry-.80)/.19)).toFixed(4));
+    }
     // Keep the chat photo intact when it is in view; feather only on the way out.
     if (scene.classList.contains('scene-chat')) {
       const extent = Math.min(h,r.height);
