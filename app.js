@@ -37,6 +37,13 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const photoScenes = document.querySelectorAll('.scene-hero,.scene-chat,.scene-steps,.scene-final');
 const yachtScenes = document.querySelectorAll('.scene-faq');
 photoScenes.forEach(scene => scene.classList.add('scene-photo'));
+// Give the closing shot actual travel distance while it stays in view.
+for (const scene of document.querySelectorAll('.scene-final')) {
+  const track = document.createElement('div');
+  track.className = 'final-pullback-track';
+  scene.before(track);
+  track.append(scene);
+}
 const smoothFrame = value => { const t = Math.max(0, Math.min(1,value)); return t*t*(3-2*t); };
 function updatePhotoFrames() {
   const h = window.innerHeight;
@@ -71,14 +78,15 @@ function updatePhotoFrames() {
     // The closing ferry window uses the same scroll-linked camera pullback.
     // The copy and CTA follow the view, independent of the photo's transform.
     if (scene.classList.contains('scene-final')) {
-      const extent = Math.min(h,r.height);
-      const entry = Math.max(0,Math.min(1,(h-r.top)/extent));
-      const opened = smoothFrame(entry/.86);
+      const track = scene.parentElement.getBoundingClientRect();
+      const travel = Math.max(1,track.height-r.height);
+      const progress = Math.max(0,Math.min(1,-track.top/travel));
+      const opened = smoothFrame(progress/.74);
       const mobileScene = !!scene.closest('.mobile');
-      const zoomAmount = reduced.matches ? 0 : (mobileScene ? .32 : .80);
+      const zoomAmount = reduced.matches ? 0 : (mobileScene ? .48 : .86);
       scene.style.setProperty('--final-zoom',(1+zoomAmount*(1-opened)).toFixed(4));
-      scene.style.setProperty('--final-copy', (reduced.matches ? 1 : smoothFrame((entry-.72)/.24)).toFixed(4));
-      scene.style.setProperty('--final-action', (reduced.matches ? 1 : smoothFrame((entry-.80)/.19)).toFixed(4));
+      scene.style.setProperty('--final-copy', (reduced.matches ? 1 : smoothFrame((progress-.48)/.26)).toFixed(4));
+      scene.style.setProperty('--final-action', (reduced.matches ? 1 : smoothFrame((progress-.66)/.22)).toFixed(4));
     }
     // Keep the chat photo intact when it is in view; feather only on the way out.
     if (scene.classList.contains('scene-chat')) {
