@@ -42,7 +42,7 @@ function updatePhotoFrames() {
   for (const scene of photoScenes) {
     const r = scene.getBoundingClientRect();
     if (!r.width || !r.height) continue;
-    const distance = Math.min(h,r.height)*.34;
+    const distance = Math.min(h,r.height)*.86;
     // Keep the opening hero full-bleed; later scenes gently open and close with scroll.
     const enter = scene.classList.contains('scene-hero') ? 1 : smoothFrame((h-r.top)/distance);
     const leave = smoothFrame(r.bottom/distance);
