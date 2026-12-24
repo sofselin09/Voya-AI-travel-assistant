@@ -2,13 +2,13 @@
 document.documentElement.classList.add('js');
 const desktop = document.querySelector('.desktop');
 const mobile = document.querySelector('.mobile');
-const widthQuery = matchMedia('(max-width: 767px)');
+const widthQuery = matchMedia('(max-width: 900px)');
 // Fit the whole Figma scene inside the available browser viewport.
 // Use a uniform scale; only the scene canvas grows to fill the viewport.
 function resize() {
   const isMobile = widthQuery.matches;
-  const baseWidth = isMobile ? 390 : 1440;
-  const baseHeight = isMobile ? 841.375 : 1024;
+  const baseWidth = isMobile ? 390 : 1280;
+  const baseHeight = isMobile ? 841.375 : 832;
   const root = document.documentElement;
   const viewportWidth = root.clientWidth;
   const viewportHeight = window.visualViewport && Math.abs(window.visualViewport.scale - 1) < 0.01
@@ -44,14 +44,14 @@ const faqScenes = document.querySelectorAll('.scene-faq');
 const faqTimers = new Map();
 // Pair each original dashed-arrow asset with its original caption.
 const featurePairs = {
-  desktop: [[596,604],[598,606],[600,608],[602,610]],
+  desktop: [["2308-329","2308-336"],["2308-332","2308-338"],["2308-334","2308-340"],["2308-330","2308-342"]],
   mobile: [[774,775],[777,779],[781,783],[785,787]]
 };
 for (const scene of featureScenes) {
   const pairs = featurePairs[scene.closest('.desktop') ? 'desktop' : 'mobile'];
   pairs.forEach(([line,copy],i) => {
-    const arrow = scene.querySelector('.layer-2309-'+line);
-    const text = scene.querySelector('.layer-2309-'+copy);
+    const arrow = scene.querySelector('.layer-'+(typeof line==='number'?'2309-'+line:line));
+    const text = scene.querySelector('.layer-'+(typeof copy==='number'?'2309-'+copy:copy));
     if (arrow && text) {
       arrow.classList.add('feature-line');
       text.classList.add('feature-copy');
@@ -410,7 +410,7 @@ function trackDemoEvent(name, source) {
 function openDemo(button) {
   if (demoDialog.open) return;
   demoSource = button.closest('.scene-final') ? 'footer' : 'hero';
-  demoForm.reset();
+  demoForm.reset();document.querySelector('#demo-consent-error').hidden=true;
   demoForm.hidden = false;
   demoSuccess.hidden = true;
   demoError.hidden = true;
@@ -438,8 +438,9 @@ demoForm.addEventListener('submit', event => {
     demoPhone.focus();
     return;
   }
+  if (!document.querySelector('#demo-consent').checked) { document.querySelector('#demo-consent-error').hidden=false; document.querySelector('#demo-consent').focus(); return; }
   trackDemoEvent('demo_form_submit',demoSource);
-  demoForm.reset();
+  demoForm.reset();document.querySelector('#demo-consent-error').hidden=true;
   demoForm.hidden = true;
   demoSuccess.hidden = false;
   document.querySelector('#demo-done').focus();
@@ -447,9 +448,9 @@ demoForm.addEventListener('submit', event => {
 demoDialog.querySelector('.demo-close').addEventListener('click',()=>demoDialog.close());
 document.querySelector('#demo-done').addEventListener('click',()=>demoDialog.close());
 demoDialog.addEventListener('click',e=>{if(e.target===demoDialog)demoDialog.close()});
-demoDialog.addEventListener('close',()=>{demoForm.reset();demoError.hidden=true;demoPhone.removeAttribute('aria-invalid')});
+demoDialog.addEventListener('close',()=>{demoForm.reset();document.querySelector('#demo-consent-error').hidden=true;demoError.hidden=true;demoPhone.removeAttribute('aria-invalid')});
 const faq = [
- ['Что такое VOYA?', 'VOYA — AI-ассистент для планирования путешествий, который помогает организовать поездку, проверить важные детали и собрать всю информацию в одном месте.'],
+ ['Можно ли доверять проверке AI?', 'AI помогает анализировать информацию, находить несоответствия и важные условия. Критически важные правила и требования рекомендуется подтверждать у официальных источников.'],
  ['VOYA бронирует билеты и отели?', 'Нет. VOYA помогает находить подходящие варианты, анализировать их и планировать поездку. Бронирование осуществляется на сайтах соответствующих сервисов.'],
  ['Можно добавить уже купленные билеты?', 'Да. Ты можешь собрать уже оформленные билеты, бронирования, маршрут и другую важную информацию в своём путешествии, чтобы всё было под рукой.'],
  ['Как AI учитывает индивидуальные запросы?', 'Ты можешь указать свои предпочтения, ограничения и особые требования. VOYA анализирует информацию о поездке с учётом этих условий и помогает выявить неподходящие варианты или важные нюансы.']
