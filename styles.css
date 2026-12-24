@@ -324,3 +324,12 @@
 .js .scene-final:focus-within{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}
 @media(prefers-reduced-motion:reduce){.js .scene-final{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}}
 @media print{.js .scene-final{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}}
+
+/* Hold the last composition in the viewport while the scroll-driven camera retreats. */
+.final-pullback-track{position:relative;width:100%;height:1472px;background:#36230e;overflow:visible}
+.mobile .final-pullback-track{height:1441.375px}
+.final-pullback-track .scene-final{position:sticky;top:0}
+@media(prefers-reduced-motion:reduce), print{
+  .final-pullback-track,.mobile .final-pullback-track{height:auto}
+  .final-pullback-track .scene-final{position:relative}
+}
