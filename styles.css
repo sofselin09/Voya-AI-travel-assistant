@@ -267,3 +267,7 @@
 .mobile .layer-2309-825{top:590px}
 
 .demo-success-title{font:500 24px/1.2 Montserrat,sans-serif;color:var(--blue)}
+
+/* The success card replaces the inquiry instructions rather than repeating them. */
+#demo-dialog:has(#demo-success:not([hidden])) :is(#demo-title,#demo-description){display:none}
+#demo-dialog:has(#demo-success:not([hidden])) .demo-check{margin-top:2px}
