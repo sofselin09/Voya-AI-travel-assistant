@@ -308,3 +308,6 @@
 .scene-steps.scene-photo{clip-path:none}
 .scene-steps :is(.layer-2300-206,.layer-2309-790){transform:scale(var(--train-zoom,1));transform-origin:50% 43%;will-change:transform}
 .mobile .scene-steps .layer-2309-790{transform-origin:calc(50% - 263px) 43%}
+
+/* The bow points down the page: the yacht and its wake glide into the FAQ together. */
+.js .scene-faq :is(.layer-2302-225,.layer-2309-805){transform:translate3d(0,var(--boat-shift,0px),0);opacity:var(--boat-opacity,1);will-change:transform,opacity;pointer-events:none}
