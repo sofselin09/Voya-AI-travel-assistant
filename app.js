@@ -52,7 +52,8 @@ function updatePhotoFrames() {
     if (scene.classList.contains('scene-chat')) {
       const extent = Math.min(h,r.height);
       const progress = Math.max(0,Math.min(1,-r.top/(extent*.14)));
-      const exit = reduced.matches ? 0 : progress*(2-progress);
+      // This is a background colour transition, not content movement. Keep it available with reduced motion.
+      const exit = progress*(2-progress);
       scene.style.setProperty('--chat-exit-fade',exit.toFixed(4));
     }
   }
