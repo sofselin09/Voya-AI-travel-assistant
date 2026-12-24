@@ -48,6 +48,14 @@ function updatePhotoFrames() {
     const leave = smoothFrame(r.bottom/distance);
     const frame = reduced.matches ? 0 : 1-Math.min(enter,leave);
     scene.style.setProperty('--photo-frame',frame.toFixed(4));
+    // Pull the camera back from the train window as the scenery enters.
+    if (scene.classList.contains('scene-steps')) {
+      const extent = Math.min(h,r.height);
+      const opened = smoothFrame((h-r.top)/(extent*.86));
+      const mobileScene = !!scene.closest('.mobile');
+      const zoomAmount = reduced.matches ? (mobileScene ? .15 : .26) : (mobileScene ? .32 : .66);
+      scene.style.setProperty('--train-zoom',(1+zoomAmount*(1-opened)).toFixed(4));
+    }
     // Keep the chat photo intact when it is in view; feather only on the way out.
     if (scene.classList.contains('scene-chat')) {
       const extent = Math.min(h,r.height);
@@ -231,6 +239,12 @@ function checkStepScenes() {
   for (const scene of stepScenes) {
     const v = visibility(scene);
     if (!v.scene.width || !v.scene.height || v.scene.top >= window.innerHeight) {
+      cancelStepEntrance(scene);
+      scene.classList.remove('steps-revealed', 'steps-instant');
+      continue;
+    }
+    // Returning toward the preceding block restores the window-only entrance.
+    if (v.scene.top > 0 && v.sceneVisible < .80) {
       cancelStepEntrance(scene);
       scene.classList.remove('steps-revealed', 'steps-instant');
       continue;
