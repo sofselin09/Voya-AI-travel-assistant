@@ -292,9 +292,10 @@
    outline or chat UI. The section itself remains full width. */
 .scene-chat.scene-photo{clip-path:none}
 .desktop .scene-chat .layer-2443-176{display:none}
-.desktop .scene-chat .layer-2400-155{filter:blur(4.9px) brightness(.65);--photo-fade:78px}
-.mobile .scene-chat .layer-2429-152{--photo-fade:100px}
-.scene-chat :is(.layer-2400-155,.layer-2429-152){
+.desktop .scene-chat .layer-2400-155{filter:blur(4.9px) brightness(.65);--photo-fade-max:78px}
+.mobile .scene-chat .layer-2429-152{--photo-fade-max:100px}
+.scene-chat.chat-exiting :is(.layer-2400-155,.layer-2429-152){
+  --photo-fade:calc(var(--photo-fade-max)*var(--chat-exit-fade,0));
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - var(--photo-fade)),rgba(0,0,0,.94) calc(100% - var(--photo-fade)*.8),rgba(0,0,0,.68) calc(100% - var(--photo-fade)*.6),rgba(0,0,0,.29) calc(100% - var(--photo-fade)*.35),rgba(0,0,0,.05) calc(100% - var(--photo-fade)*.12),transparent 100%);
   mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - var(--photo-fade)),rgba(0,0,0,.94) calc(100% - var(--photo-fade)*.8),rgba(0,0,0,.68) calc(100% - var(--photo-fade)*.6),rgba(0,0,0,.29) calc(100% - var(--photo-fade)*.35),rgba(0,0,0,.05) calc(100% - var(--photo-fade)*.12),transparent 100%)
 }
