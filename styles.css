@@ -322,14 +322,22 @@
 }
 .js .scene-final .demo-button{opacity:var(--final-action,1);will-change:opacity}
 .js .scene-final:focus-within{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}
-@media(prefers-reduced-motion:reduce){.js .scene-final{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}}
+@media(prefers-reduced-motion:reduce){.js:not(.final-motion-preview) .scene-final{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}}
 @media print{.js .scene-final{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}}
 
 /* Hold the last composition in the viewport while the scroll-driven camera retreats. */
 .final-pullback-track{position:relative;width:100%;height:1472px;background:#36230e;overflow:visible}
 .mobile .final-pullback-track{height:1441.375px}
 .final-pullback-track .scene-final{position:sticky;top:0}
-@media(prefers-reduced-motion:reduce), print{
-  .final-pullback-track,.mobile .final-pullback-track{height:auto}
-  .final-pullback-track .scene-final{position:relative}
+@media(prefers-reduced-motion:reduce){
+  html:not(.final-motion-preview) .final-pullback-track,html:not(.final-motion-preview) .mobile .final-pullback-track{height:auto}
+  html:not(.final-motion-preview) .final-pullback-track .scene-final{position:relative}
 }
+@media print{.final-pullback-track,.mobile .final-pullback-track{height:auto}.final-pullback-track .scene-final{position:relative}}
+
+/* Ease abrupt scroll jumps as well as continuous touchpad movement. */
+.js .scene-final :is(.layer-2308-345,.layer-2309-836){transition:transform 850ms cubic-bezier(.18,.68,.25,1)}
+.js .scene-final :is(.layer-2308-346,.layer-2308-348,.layer-2308-350,.scene-heading,.layer-2309-842){transition:opacity 550ms ease 160ms}
+.js .scene-final .demo-button{transition:opacity 550ms ease 300ms}
+.js .scene-final:focus-within :is(.demo-button,.layer-2308-346,.layer-2308-348,.layer-2308-350,.scene-heading,.layer-2309-842){transition:none}
+@media(prefers-reduced-motion:reduce){.js:not(.final-motion-preview) .scene-final *{transition:none!important}}
