@@ -48,6 +48,13 @@ function updatePhotoFrames() {
     const leave = smoothFrame(r.bottom/distance);
     const frame = reduced.matches ? 0 : 1-Math.min(enter,leave);
     scene.style.setProperty('--photo-frame',frame.toFixed(4));
+    // Keep the chat photo intact when it is in view; feather only on the way out.
+    if (scene.classList.contains('scene-chat')) {
+      const extent = Math.min(h,r.height);
+      const exit = reduced.matches ? 0 : smoothFrame((-r.top - extent*.04)/(extent*.28));
+      scene.style.setProperty('--chat-exit-fade',exit.toFixed(4));
+      scene.classList.toggle('chat-exiting',exit>.001);
+    }
   }
 }
 const carousels = document.querySelectorAll('.desktop-carousel,.mobile-carousel');
