@@ -1,16 +1,16 @@
 :root{--blue:#020976;--paper:#f9fcff;--cream:#fff8da;--scale:1;--extra:0px;color:var(--blue);font-family:Montserrat,sans-serif}
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:var(--paper);overflow-x:clip}p,h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px solid #2832c9;outline-offset:4px}img{vertical-align:middle}
-.layout{--design-width:1440px;width:var(--scene-width,var(--design-width));zoom:var(--scale);margin:0 auto}.layout.mobile{display:none;--design-width:390px}.scene{position:relative;overflow:hidden;width:100%;height:1024px;isolation:isolate}.mobile .scene{height:841.375px}.demo-button:hover{box-shadow:0 3px 18px #fff8da66}.scene-hero a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:767px){.layout.desktop{display:none}.layout.mobile{display:block}}
+.layout{--design-width:1280px;width:var(--scene-width,var(--design-width));zoom:var(--scale);margin:0 auto}.layout.mobile{display:none;--design-width:390px}.scene{position:relative;overflow:hidden;width:100%;height:832px;isolation:isolate}.mobile .scene{height:841.375px}.demo-button:hover{box-shadow:0 3px 18px #fff8da66}.scene-hero a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.layout.desktop{display:none}.layout.mobile{display:block}}
 /* App-switcher: use matching transform lists so each screen follows a
    continuous path with no intermediate reversal or sudden change of speed. */
 .desktop-carousel{cursor:pointer}
 .desktop-carousel .phone-card{z-index:calc(5 - max(calc(var(--i) - 2),calc(2 - var(--i))))}
-.desktop-carousel .layer-2395-113{--stack-x:536px;--stack-z:-130px;--stack-roll:-3deg;--end-z:-100px;--end-angle:60deg;--flip-delay:320ms}
-.desktop-carousel .layer-2395-116{--stack-x:306px;--stack-z:-65px;--stack-roll:-2deg;--end-z:-40px;--end-angle:40deg;--flip-delay:100ms}
-.desktop-carousel .layer-2395-117{--stack-x:0px;--stack-z:0px;--stack-roll:0deg;--end-z:0px;--end-angle:0deg;--flip-delay:0ms}
-.desktop-carousel .layer-2395-114{--stack-x:-309px;--stack-z:-65px;--stack-roll:2deg;--end-z:-40px;--end-angle:-40deg;--flip-delay:190ms}
-.desktop-carousel .layer-2395-115{--stack-x:-562px;--stack-z:-130px;--stack-roll:3deg;--end-z:-100px;--end-angle:-60deg;--flip-delay:420ms}
+.desktop-carousel .layer-2400-136{--stack-x:506px;--stack-z:-130px;--stack-roll:-3deg;--end-z:-100px;--end-angle:60deg;--flip-delay:320ms}
+.desktop-carousel .layer-2400-139{--stack-x:253px;--stack-z:-65px;--stack-roll:-2deg;--end-z:-40px;--end-angle:40deg;--flip-delay:100ms}
+.desktop-carousel .layer-2400-140{--stack-x:0px;--stack-z:0px;--stack-roll:0deg;--end-z:0px;--end-angle:0deg;--flip-delay:0ms}
+.desktop-carousel .layer-2400-137{--stack-x:-253px;--stack-z:-65px;--stack-roll:2deg;--end-z:-40px;--end-angle:-40deg;--flip-delay:190ms}
+.desktop-carousel .layer-2400-138{--stack-x:-506px;--stack-z:-130px;--stack-roll:3deg;--end-z:-100px;--end-angle:-60deg;--flip-delay:420ms}
 .desktop-carousel .phone-card{transform:translate3d(0,0,var(--end-z)) rotateY(var(--end-angle)) rotateZ(0deg) scale(1)}
 /* Explicitly requested entrance motion for the app-switcher only. */
 .js .desktop-carousel:not(.revealed) .phone-card{transform:translate3d(var(--stack-x),12px,var(--stack-z)) rotateY(0deg) rotateZ(var(--stack-roll)) scale(.97)}
@@ -30,13 +30,13 @@
 .flip-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,.75,.25,1)}
 .flip-card[aria-pressed=true] .flip-inner{transform:rotateY(180deg)}
 .flip-face{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.flip-front{border-radius:var(--radius)}.flip-art{position:absolute;left:calc(-1 * var(--x));top:calc(-1 * var(--y));width:1440px;height:1024px;display:block;pointer-events:none}
+.flip-front{border-radius:var(--radius)}.flip-art{position:absolute;left:calc(-1 * var(--x));top:calc(-1 * var(--y));width:1280px;height:832px;display:block;pointer-events:none}
 .mobile .flip-art{width:390px;height:841.375px}
 .flip-back{border-radius:var(--radius);transform:rotateY(180deg);background:#e8eef8;color:var(--blue);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:45px 52px;font-size:24px;line-height:1.28}
 .flip-back strong{font-size:32px;font-weight:500;line-height:1.08}.back-caption{font-size:22px}.card-list{display:flex;flex-direction:column;gap:12px}.card-list>span{display:block;padding-left:1.35em;position:relative}.card-list>span::before{content:'—';position:absolute;left:0}.flip-return{position:absolute;right:40px;top:26px;font-size:30px}
 .mobile .flip-back{padding:19px 26px;gap:8px;font-size:12px;line-height:1.2}.mobile .flip-back strong{font-size:17px}.mobile .back-caption{font-size:13px}.mobile .card-list{gap:5px}.mobile .flip-return{right:24px;top:13px;font-size:19px}
 /* Figma glass cards: translucent background and backdrop blur. */
-.scene-steps :is(.layer-2309-615,.layer-2309-619,.layer-2309-623,.layer-2309-792,.layer-2309-796,.layer-2309-800){background:linear-gradient(140deg,#fff8da30,#d5d59b14);border:1px solid #fff8da50;box-shadow:inset 0 1px 12px #fff8da25;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.scene-steps :is(.layer-2300-204,.layer-2300-208,.layer-2300-212,.layer-2309-792,.layer-2309-796,.layer-2309-800){background:linear-gradient(140deg,#fff8da30,#d5d59b14);border:1px solid #fff8da50;box-shadow:inset 0 1px 12px #fff8da25;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 /* Correct chat metadata layout; Figma exports a clipped 1520px row. */
 .layer-2309-558{width:100%;padding:0}.layer-2309-560{width:100%}
 .layer-2430-162{min-height:140px}
@@ -51,24 +51,24 @@
 .scene{width:100%;overflow:hidden}
 .layout .scene-content{isolation:isolate}
 /* Full-width background photos maintain their own aspect ratio (cover). */
-.desktop .layer-2309-469{width:max(1506px,var(--scene-width,1440px));left:50%;translate:-50% 0}
-.desktop .layer-2395-121{width:max(2456px,calc(var(--scene-width,1440px) + 450px));left:501px;translate:-50% 0}
-.desktop .layer-2309-613{width:max(1537px,var(--scene-width,1440px));left:720.5px;translate:-50% 0}
-.desktop .layer-2309-669{width:max(1440px,var(--scene-width,1440px));left:50%;translate:-50% 0}
+.desktop .layer-2489-764{width:max(1281px,var(--scene-width,1280px));left:50%;translate:-50% 0}
+.desktop .layer-2400-155{width:max(2002px,calc(var(--scene-width,1280px) + 450px));left:414px;translate:-50% 0}
+.desktop .layer-2300-206{width:max(1280px,var(--scene-width,1280px));left:640px;translate:-50% 0}
+.desktop .layer-2308-345{width:max(1280px,var(--scene-width,1280px));left:50%;translate:-50% 0}
 /* Extend the dark overlay, not its airplane-window cutout. */
-.layer-2309-471,.layer-2309-681{box-shadow:0 0 0 10000px rgba(0,0,0,.55)}
+.layer-2489-765,.layer-2309-681{box-shadow:0 0 0 10000px rgba(0,0,0,.55)}
 .mobile .layer-2309-679{width:max(1281px,var(--scene-width,390px));left:195.5px;translate:-50% 0}
 .mobile .layer-2429-152{width:var(--scene-width,390px);left:50%;translate:-50% 0}
 .mobile .layer-anon-mobile-23{width:auto;height:100%;left:calc(50% - 36px);translate:-50% 0;min-width:100%;object-fit:cover}
 .mobile .layer-2309-790{width:max(1565px,var(--scene-width,390px));left:458.5px;translate:-50% 0}
 .mobile .layer-2309-836{width:max(566px,var(--scene-width,390px));left:50%;translate:-50% 0}
 /* Allow navigation and hero copy to follow the desktop edges while retaining type sizes. */
-.desktop .layer-2309-475{left:calc(50px - var(--extra))}
-.desktop .layer-2309-477{left:calc(109px - var(--extra))}
-.desktop .layer-2393-112{left:calc(1236px + var(--extra))}
-.desktop .layer-2309-490{left:calc(50px - var(--extra))}
-.desktop .layer-2309-492{left:calc(121px - var(--extra))}
-.desktop .layer-2309-498{left:calc(1014px + var(--extra))}
+.desktop .layer-2489-774{left:calc(30px - var(--extra))}
+.desktop .layer-2489-771{left:calc(74px - var(--extra))}
+.desktop .layer-2489-780{left:calc(1057px + var(--extra))}
+.desktop .layer-2489-772{left:calc(30px - var(--extra))}
+.desktop .layer-2489-773{left:calc(93px - var(--extra))}
+.desktop .layer-2489-775{left:calc(908px + var(--extra))}
 
 /* A deliberate replay can be requested even when automatic motion is reduced. */
 .js .desktop-carousel.manual-reveal:not(.revealed) .phone-card{transform:translate3d(var(--stack-x),12px,var(--stack-z)) rotateY(0deg) rotateZ(var(--stack-roll)) scale(.97)}
@@ -80,22 +80,22 @@
 
 /* Chat story: the original background stays visible throughout. The three
    foreground layers enter in order without changing their final geometry. */
-.js .scene-chat:not(.chat-revealed) :is(.layer-2426-110,.layer-2430-154) {
+.js .scene-chat:not(.chat-revealed) :is(.layer-2443-187,.layer-2430-154) {
   opacity:0; transform:translateY(22px) scale(.985);
 }
-.js .scene-chat:not(.chat-revealed) :is(.layer-2395-123,.layer-2430-157) {
+.js .scene-chat:not(.chat-revealed) :is(.layer-2400-156,.layer-2430-157) {
   opacity:0; transform:translate(25px,12px) scale(.985);
 }
-.js .scene-chat:not(.chat-revealed) :is(.layer-2395-122,.layer-2430-162) {
+.js .scene-chat:not(.chat-revealed) :is(.layer-2400-161,.layer-2443-179,.layer-2443-183,.layer-2430-162) {
   opacity:0; transform:translate(-25px,12px) scale(.985);
 }
-.js .scene-chat.chat-revealed:not(.chat-instant) :is(.layer-2426-110,.layer-2430-154) {
+.js .scene-chat.chat-revealed:not(.chat-instant) :is(.layer-2443-187,.layer-2430-154) {
   transition:opacity 740ms ease, transform 740ms cubic-bezier(.22,.61,.36,1);
 }
-.js .scene-chat.chat-revealed:not(.chat-instant) :is(.layer-2395-123,.layer-2430-157) {
+.js .scene-chat.chat-revealed:not(.chat-instant) :is(.layer-2400-156,.layer-2430-157) {
   transition:opacity 650ms ease 780ms, transform 650ms cubic-bezier(.22,.61,.36,1) 780ms;
 }
-.js .scene-chat.chat-revealed:not(.chat-instant) :is(.layer-2395-122,.layer-2430-162) {
+.js .scene-chat.chat-revealed:not(.chat-instant) :is(.layer-2400-161,.layer-2443-179,.layer-2443-183,.layer-2430-162) {
   transition:opacity 700ms ease 1650ms, transform 700ms cubic-bezier(.22,.61,.36,1) 1650ms;
 }
 
@@ -114,14 +114,14 @@
 
 /* Window sequence: the original glass cards and dashed connectors enter
    left to right; the mobile layout uses the existing vertical order. */
-.scene-steps :is(.layer-2309-615,.layer-2309-792){--step-delay:0ms}
+.scene-steps :is(.layer-2300-204,.layer-2309-792){--step-delay:0ms}
 .scene-steps .layer-2309-629{--step-delay:600ms}
-.scene-steps .layer-2309-619{--step-delay:960ms}
+.scene-steps .layer-2300-208{--step-delay:960ms}
 .scene-steps .layer-2309-631{--step-delay:1560ms}
-.scene-steps .layer-2309-623{--step-delay:1920ms}
+.scene-steps .layer-2300-212{--step-delay:1920ms}
 .scene-steps .layer-2309-796{--step-delay:620ms}
 .scene-steps .layer-2309-800{--step-delay:1240ms}
-.js .scene-steps:not(.steps-revealed) :is(.layer-2309-615,.layer-2309-619,.layer-2309-623) {
+.js .scene-steps:not(.steps-revealed) :is(.layer-2300-204,.layer-2300-208,.layer-2300-212) {
   opacity:0; transform:translateX(-18px);
 }
 .js .scene-steps:not(.steps-revealed) :is(.layer-2309-792,.layer-2309-796,.layer-2309-800) {
@@ -129,7 +129,7 @@
 }
 .js .scene-steps :is(.layer-2309-629,.layer-2309-631) img {clip-path:inset(-2px 0% -2px 0)}
 .js .scene-steps:not(.steps-revealed) :is(.layer-2309-629,.layer-2309-631) img {clip-path:inset(-2px 100% -2px 0)}
-.js .scene-steps.steps-revealed:not(.steps-instant) :is(.layer-2309-615,.layer-2309-619,.layer-2309-623,.layer-2309-792,.layer-2309-796,.layer-2309-800) {
+.js .scene-steps.steps-revealed:not(.steps-instant) :is(.layer-2300-204,.layer-2300-208,.layer-2300-212,.layer-2309-792,.layer-2309-796,.layer-2309-800) {
   transition:opacity 550ms ease var(--step-delay,0ms), transform 550ms cubic-bezier(.22,.61,.36,1) var(--step-delay,0ms);
 }
 .js .scene-steps.steps-revealed:not(.steps-instant) :is(.layer-2309-629,.layer-2309-631) img {
@@ -138,21 +138,21 @@
 
 /* FAQ: keep the yacht visible, bringing in the alternating text blocks
    in top-to-bottom reading order. Mobile keeps its original accordion. */
-.scene-faq :is(.layer-2309-638,.layer-2309-807,.layer-2309-821,.layer-2309-816){--faq-delay:0ms}
-.scene-faq :is(.layer-2309-650,.layer-2309-809,.layer-2309-823,.layer-2309-817){--faq-delay:550ms}
-.scene-faq :is(.layer-2309-642,.layer-2302-238,.layer-2309-825,.layer-2309-819){--faq-delay:1100ms}
-.scene-faq :is(.layer-2309-654,.layer-2302-234,.layer-2309-827){--faq-delay:1650ms}
+.scene-faq :is(.layer-2302-229,.layer-2309-807,.layer-2309-821,.layer-2309-816){--faq-delay:0ms}
+.scene-faq :is(.layer-2302-233,.layer-2309-809,.layer-2309-823,.layer-2309-817){--faq-delay:550ms}
+.scene-faq :is(.layer-2302-237,.layer-2302-238,.layer-2309-825,.layer-2309-819){--faq-delay:1100ms}
+.scene-faq :is(.layer-2302-241,.layer-2302-234,.layer-2309-827){--faq-delay:1650ms}
 .scene-faq .layer-2309-646{--faq-delay:2200ms}
-.js .desktop .scene-faq:not(.faq-revealed) :is(.layer-2309-638,.layer-2309-642,.layer-2309-646) {
+.js .desktop .scene-faq:not(.faq-revealed) :is(.layer-2302-229,.layer-2302-237,.layer-2309-646) {
   opacity:0; transform:translateX(-24px);
 }
-.js .desktop .scene-faq:not(.faq-revealed) :is(.layer-2309-650,.layer-2309-654) {
+.js .desktop .scene-faq:not(.faq-revealed) :is(.layer-2302-233,.layer-2302-241) {
   opacity:0; transform:translateX(24px);
 }
 .js .mobile .scene-faq:not(.faq-revealed) :is(.layer-2309-807,.layer-2309-809,.layer-2302-238,.layer-2302-234,.layer-2309-816,.layer-2309-817,.layer-2309-819,.layer-2309-821,.layer-2309-823,.layer-2309-825,.layer-2309-827) {
   opacity:0; transform:translateY(12px); pointer-events:none;
 }
-.js .scene-faq.faq-revealed:not(.faq-instant) :is(.layer-2309-638,.layer-2309-642,.layer-2309-646,.layer-2309-650,.layer-2309-654,.layer-2309-807,.layer-2309-809,.layer-2302-238,.layer-2302-234,.layer-2309-816,.layer-2309-817,.layer-2309-819,.layer-2309-821,.layer-2309-823,.layer-2309-825,.layer-2309-827) {
+.js .scene-faq.faq-revealed:not(.faq-instant) :is(.layer-2302-229,.layer-2302-237,.layer-2309-646,.layer-2302-233,.layer-2302-241,.layer-2309-807,.layer-2309-809,.layer-2302-238,.layer-2302-234,.layer-2309-816,.layer-2309-817,.layer-2309-819,.layer-2309-821,.layer-2309-823,.layer-2309-825,.layer-2309-827) {
   transition:opacity 520ms ease var(--faq-delay,0ms), transform 520ms cubic-bezier(.22,.61,.36,1) var(--faq-delay,0ms);
 }
 
@@ -195,7 +195,7 @@
 #mobile-nav a{display:block;padding:13px 15px;border-radius:10px}
 #mobile-nav a:hover,#mobile-nav a:focus-visible{background:#fff8da22}
 .project-disclosure{background:var(--paper);color:var(--blue);text-align:center;font:400 12px/1.65 Montserrat,sans-serif;padding:16px max(22px,calc((100vw - 880px)/2));}
-@media(max-width:767px){.project-disclosure{font-size:12px;padding:16px 22px}}
+@media(max-width:900px){.project-disclosure{font-size:12px;padding:16px 22px}}
 
 /* Cookie consent and footer use the existing paper/blue brand palette. */
 .voya-footer{background:#f9fcff;color:#020976;padding:48px max(28px,calc((100vw - 1280px)/2));font:400 15px/1.5 Montserrat,sans-serif}
@@ -227,7 +227,7 @@
 .privacy-content h3{font-size:15px;font-weight:600;margin-top:4px}
 .privacy-content a{text-decoration:underline;text-underline-offset:3px}
 .privacy-close{position:absolute;right:14px;top:10px;background:transparent;color:#020976;font:26px/1 Arial,sans-serif;width:36px;height:36px;border-radius:50%}
-@media(max-width:767px){
+@media(max-width:900px){
   .voya-footer{padding:35px 24px}
   .voya-footer-inner{grid-template-columns:1fr 1fr;gap:25px 16px}
   .footer-brand{grid-column:1/-1}
@@ -239,3 +239,20 @@
   #cookie-title{font-size:21px}
   .privacy-content{padding:23px}
 }
+
+/* Revised desktop refinements and consent. */
+.desktop .flip-back{padding:26px 35px;font-size:20px;gap:10px}.desktop .flip-back strong{font-size:26px}.desktop .back-caption{font-size:18px}.desktop .card-list{gap:8px}
+.desktop :is(.layer-2443-176,.layer-2443-193,.layer-2443-195){left:50%;translate:-50% 0;width:var(--scene-width,1280px)}
+.desktop .layer-2302-237{width:400px}.revised-faq-title{font:500 36px/1.08 Montserrat,sans-serif;color:var(--blue);margin:0;width:100%}
+.desktop .layer-2302-231{width:100%;min-width:0}
+.desktop :is(.layer-2400-161,.layer-2443-179,.layer-2443-183){justify-content:space-between;gap:10px}
+.desktop .layer-2400-159{width:654px}
+.desktop .layer-2300-193{left:50%;translate:-50% 0}
+.desktop .layer-2308-327{left:auto;right:66px}
+.js .scene-chat.chat-revealed:not(.chat-instant) .layer-2443-179{transition-delay:2350ms}
+.js .scene-chat.chat-revealed:not(.chat-instant) .layer-2443-183{transition-delay:3050ms}
+.demo-consent-row{display:flex;align-items:flex-start;gap:9px}.demo-consent-row input{flex:none;accent-color:var(--blue);width:18px;height:18px;margin:2px 0 0}.demo-consent-row label{line-height:1.4}.demo-policy-link{font-size:12px;text-decoration:underline;align-self:flex-start}.footer-wordmark,.demo-wordmark{font-family:Montserrat,sans-serif;font-weight:400}
+
+.mobile :is(.layer-2309-807,.layer-2309-809,.layer-2302-238,.layer-2302-234){font:500 25px/1.12 Montserrat,sans-serif;width:245px}
+.desktop .scene-hero .scene-content> :is(.layer-2489-782,.layer-2489-783){pointer-events:none}
+.desktop .scene-hero :is(.layer-2489-776,.demo-button){z-index:10}
