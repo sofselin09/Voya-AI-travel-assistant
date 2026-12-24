@@ -39,7 +39,7 @@
       <button type="button" class="footer-text-button" id="cookie-settings">Настройки cookie</button>
     </div>
     <div class="footer-bottom">
-      <p>Voya — учебный концептуальный проект AI-ассистента для путешествий (дизайн-фикция). Представленная функциональность является демонстрационной. Номера телефонов не сохраняются, SMS не отправляются.</p>
+      <p>Voya — учебный концептуальный проект AI-ассистента для путешествий (дизайн-фикция). Представленная функциональность является демонстрационной. Адреса электронной почты не сохраняются, письма не отправляются.</p>
       <span class="footer-year">© Voya 2026</span>
     </div>
   </div>
@@ -59,9 +59,9 @@
   <div class="privacy-content">
     <button type="button" class="privacy-close" aria-label="Закрыть">×</button>
     <h2 id="privacy-title">Политика конфиденциальности</h2>
-    <p>Voya — учебный прототип, а не действующий сервис бронирования. Регистрация демонстрационная: введённый номер телефона не сохраняется и не отправляется, SMS не отправляются.</p>
+    <p>Voya — учебный прототип, а не действующий сервис бронирования. Регистрация демонстрационная: введённый адрес электронной почты не сохраняется и не отправляется, письма не отправляются.</p>
     <h3>Аналитика сайта</h3>
-    <p>При согласии подключается Яндекс Метрика (счётчик 115251897). Она использует cookie и другие данные браузера для статистики посещений, источников переходов, устройств и взаимодействий с сайтом. Яндекс получает эти сведения для обработки статистики. Мы фиксируем открытие демоверсии и успешное заполнение демонстрационной формы, но не передаём введённые номера. Вебвизор и карта кликов отключены.</p>
+    <p>При согласии подключается Яндекс Метрика (счётчик 115251897). Она использует cookie и другие данные браузера для статистики посещений, источников переходов, устройств и взаимодействий с сайтом. Яндекс получает эти сведения для обработки статистики. Мы фиксируем открытие демоверсии и успешное заполнение демонстрационной формы, но не передаём введённые адреса электронной почты. Вебвизор и карта кликов отключены.</p>
     <h3>Выбор и его изменение</h3>
     <p>Твой выбор сохраняется в локальном хранилище браузера. При отказе счётчик не загружается. Изменить решение можно через «Настройки cookie» в подвале сайта. Отказ останавливает дальнейшую аналитику Voya; ранее собранные данные не удаляются автоматически. Существующие cookie можно удалить в настройках браузера.</p>
     <p>Подробнее: <a href="https://yandex.ru/support/metrica/ru/general/cookie-usage.html" target="_blank" rel="noopener noreferrer">cookie Яндекс Метрики</a> и <a href="https://yandex.ru/legal/confidential/ru/" target="_blank" rel="noopener noreferrer">политика Яндекса</a>.</p>
@@ -72,18 +72,18 @@
   <div class="demo-modal-content">
     <button class="demo-close" type="button" aria-label="Закрыть">×</button>
     <span class="demo-wordmark" aria-hidden="true">Voya</span>
-    <h2 id="demo-title">Начни своё путешествие</h2>
-    <p id="demo-description">Попробуй, как будет работать регистрация в Voya. Введи номер телефона для локальной проверки формата.</p>
+    <h2 id="demo-title">Узнай больше о Voya</h2>
+    <p id="demo-description">Оставь свою почту, чтобы получить подробную информацию о возможностях Voya.</p>
     <form id="demo-form" novalidate>
-      <label for="demo-phone">Номер телефона</label>
-      <input id="demo-phone" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 123-45-67" aria-describedby="demo-phone-error demo-privacy" required maxlength="30">
-      <p id="demo-phone-error" class="demo-error" role="alert" hidden></p>
-      <div class="demo-consent-row"><input type="checkbox" id="demo-consent" required><label for="demo-consent">Я ознакомился(-ась) с политикой конфиденциальности и согласен(-на) на обработку введённых данных в демо-режиме.</label></div><button type="button" class="footer-text-button demo-policy-link" data-open-privacy>Политика конфиденциальности</button><p id="demo-consent-error" class="demo-error" role="alert" hidden>Подтверди согласие, чтобы продолжить.</p><button id="demo-submit" class="demo-submit" type="submit">Проверить номер</button>
-      <p id="demo-privacy" class="demo-privacy">Демонстрационный режим: номер не сохраняется и SMS не отправляется.</p>
+      <label for="demo-email">Электронная почта</label>
+      <input id="demo-email" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="demo-email-error demo-privacy" required maxlength="254">
+      <p id="demo-email-error" class="demo-error" role="alert" hidden></p>
+      <div class="demo-consent-row"><input type="checkbox" id="demo-consent" required><label for="demo-consent">Я ознакомился(-ась) с политикой конфиденциальности и согласен(-на) на обработку введённых данных в демо-режиме.</label></div><button type="button" class="footer-text-button demo-policy-link" data-open-privacy>Политика конфиденциальности</button><p id="demo-consent-error" class="demo-error" role="alert" hidden>Подтверди согласие, чтобы продолжить.</p><button id="demo-submit" class="demo-submit" type="submit">Получить подробности</button>
+      <p id="demo-privacy" class="demo-privacy">Демонстрационный режим: email не сохраняется, письма не отправляются.</p>
     </form>
     <div id="demo-success" hidden>
       <span class="demo-check" aria-hidden="true">✓</span>
-      <p id="demo-success-message" role="status">Номер проверен. В рабочей версии на него придёт SMS с кодом.</p>
+      <h3 class="demo-success-title">Спасибо за обращение!</h3><p id="demo-success-message" role="status">В рабочей версии Voya мы направим подробную информацию о сервисе на указанную почту.</p><p class="demo-privacy">Это демонстрация: письмо не было отправлено.</p>
       <button class="demo-submit" id="demo-done" type="button">Готово</button>
     </div>
   </div>
