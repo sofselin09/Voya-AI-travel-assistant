@@ -303,3 +303,8 @@
 }
 .mobile .scene-chat>.scene-content::before{height:104px}
 .desktop .scene-chat .layer-2426-116{width:min(1357px,calc(var(--scene-width,1280px) - 36px));height:auto;aspect-ratio:1357/722}
+
+/* Train-window pullback: scale only the scenic photo, never the glass cards. */
+.scene-steps.scene-photo{clip-path:none}
+.scene-steps :is(.layer-2300-206,.layer-2309-790){transform:scale(var(--train-zoom,1));transform-origin:50% 43%;will-change:transform}
+.mobile .scene-steps .layer-2309-790{transform-origin:calc(50% - 263px) 43%}
