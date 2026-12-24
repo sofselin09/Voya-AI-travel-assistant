@@ -35,10 +35,22 @@ widthQuery.addEventListener('change', resize);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 // Open each full-bleed photo like a rounded camera frame as it enters the viewport.
 const photoScenes = document.querySelectorAll('.scene-hero,.scene-chat,.scene-steps,.scene-final');
+const yachtScenes = document.querySelectorAll('.scene-faq');
 photoScenes.forEach(scene => scene.classList.add('scene-photo'));
 const smoothFrame = value => { const t = Math.max(0, Math.min(1,value)); return t*t*(3-2*t); };
 function updatePhotoFrames() {
   const h = window.innerHeight;
+  for (const scene of yachtScenes) {
+    const r = scene.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const extent = Math.min(h,r.height);
+    const entry = Math.max(0,Math.min(1,(h-r.top)/extent));
+    const progress = smoothFrame(entry/.86);
+    const mobileScene = !!scene.closest('.mobile');
+    const distance = reduced.matches ? (mobileScene ? 260 : 320) : (mobileScene ? 860 : 748);
+    scene.style.setProperty('--boat-shift',(-distance*(1-progress)).toFixed(2)+'px');
+    scene.style.setProperty('--boat-opacity',smoothFrame(entry/.26).toFixed(4));
+  }
   for (const scene of photoScenes) {
     const r = scene.getBoundingClientRect();
     if (!r.width || !r.height) continue;
@@ -282,6 +294,11 @@ function checkFaqScenes() {
     if (!v.scene.width || !v.scene.height || v.scene.top >= window.innerHeight) {
       cancelFaqEntrance(scene);
       scene.classList.remove('faq-revealed', 'faq-instant');
+      continue;
+    }
+    if (v.scene.top > 0 && v.sceneVisible < .80) {
+      cancelFaqEntrance(scene);
+      scene.classList.remove('faq-revealed','faq-instant');
       continue;
     }
     if (scene.classList.contains('faq-revealed')) {
