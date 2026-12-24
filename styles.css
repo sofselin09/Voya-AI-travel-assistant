@@ -273,8 +273,10 @@
 #demo-dialog:has(#demo-success:not([hidden])) .demo-check{margin-top:2px}
 
 /* Scroll-linked photo framing. The original compositions and hit areas stay intact at rest. */
-.scene-photo{--photo-frame:0;--photo-frame-side:46px;--photo-frame-edge:12px;--photo-frame-radius:42px;clip-path:inset(calc(var(--photo-frame)*var(--photo-frame-edge)) calc(var(--photo-frame)*var(--photo-frame-side)) round calc(var(--photo-frame)*var(--photo-frame-radius)))}
-.mobile .scene-photo{--photo-frame-side:12px;--photo-frame-edge:8px;--photo-frame-radius:24px}
+.scene-photo{--photo-frame:0;--frame-base-side:20px;--frame-base-edge:9px;--frame-base-radius:30px;--photo-frame-side:112px;--photo-frame-edge:20px;--photo-frame-radius:38px;clip-path:inset(calc(var(--frame-base-edge) + var(--photo-frame)*var(--photo-frame-edge)) calc(var(--frame-base-side) + var(--photo-frame)*var(--photo-frame-side)) round calc(var(--frame-base-radius) + var(--photo-frame)*var(--photo-frame-radius)))}
+.scene-photo.scene-hero{--frame-base-side:0px;--frame-base-edge:0px;--frame-base-radius:0px}
+.mobile .scene-photo{--frame-base-side:6px;--frame-base-edge:5px;--frame-base-radius:18px;--photo-frame-side:24px;--photo-frame-edge:12px;--photo-frame-radius:18px}
+.mobile .scene-photo.scene-hero{--frame-base-side:0px;--frame-base-edge:0px;--frame-base-radius:0px}
 .scene-photo:focus-within{clip-path:none}
 @media(prefers-reduced-motion:reduce){.scene-photo{clip-path:none}}
 @media print{.scene-photo{clip-path:none}}
