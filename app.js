@@ -354,15 +354,15 @@ for (const card of document.querySelectorAll('.flip-card')) {
     card.querySelector('.flip-back').setAttribute('aria-hidden', !flipped);
   });
 }
-// Demo registration modal. No phone numbers are stored or sent in prototype mode.
+// Demo registration modal. No email addresses are stored or sent in prototype mode.
 const demoDialog = document.querySelector('#demo-dialog');
 const demoForm = document.querySelector('#demo-form');
-const demoPhone = document.querySelector('#demo-phone');
-const demoError = document.querySelector('#demo-phone-error');
+const demoEmail = document.querySelector('#demo-email');
+const demoError = document.querySelector('#demo-email-error');
 const demoSuccess = document.querySelector('#demo-success');
 let demoSource = '';
 // Add the authorized analytics property/counter here when supplied.
-// Only anonymous interaction events are emitted; never send a phone number.
+// Only anonymous interaction events are emitted; never send an email address.
 const demoAnalytics = { ga4: '', metrika: '115251897' };
 const analyticsConsentKey = 'voya-analytics-consent-v1';
 function readAnalyticsConsent() {
@@ -414,28 +414,28 @@ function openDemo(button) {
   demoForm.hidden = false;
   demoSuccess.hidden = true;
   demoError.hidden = true;
-  demoPhone.removeAttribute('aria-invalid');
+  demoEmail.removeAttribute('aria-invalid');
   demoDialog.showModal();
-  demoPhone.focus();
+  demoEmail.focus();
   trackDemoEvent('demo_open',demoSource);
 }
 for (const button of document.querySelectorAll('.demo-button')) {
   button.setAttribute('aria-haspopup','dialog');
   button.addEventListener('click', () => openDemo(button));
 }
-demoPhone.addEventListener('input', () => {
+demoEmail.addEventListener('input', () => {
   demoError.hidden = true;
-  demoPhone.removeAttribute('aria-invalid');
+  demoEmail.removeAttribute('aria-invalid');
 });
 demoForm.addEventListener('submit', event => {
   event.preventDefault();
   if (demoForm.hidden) return;
-  const phone = demoPhone.value.trim().replace(/[\s().-]/g,'');
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-    demoError.textContent = 'Введи номер с международным кодом страны, начиная с +.';
+  const email = demoEmail.value.trim();
+  if (!email || !demoEmail.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    demoError.textContent = 'Введи корректный адрес электронной почты, например name@example.com.';
     demoError.hidden = false;
-    demoPhone.setAttribute('aria-invalid','true');
-    demoPhone.focus();
+    demoEmail.setAttribute('aria-invalid','true');
+    demoEmail.focus();
     return;
   }
   if (!document.querySelector('#demo-consent').checked) { document.querySelector('#demo-consent-error').hidden=false; document.querySelector('#demo-consent').focus(); return; }
@@ -448,7 +448,7 @@ demoForm.addEventListener('submit', event => {
 demoDialog.querySelector('.demo-close').addEventListener('click',()=>demoDialog.close());
 document.querySelector('#demo-done').addEventListener('click',()=>demoDialog.close());
 demoDialog.addEventListener('click',e=>{if(e.target===demoDialog)demoDialog.close()});
-demoDialog.addEventListener('close',()=>{demoForm.reset();document.querySelector('#demo-consent-error').hidden=true;demoError.hidden=true;demoPhone.removeAttribute('aria-invalid')});
+demoDialog.addEventListener('close',()=>{demoForm.reset();document.querySelector('#demo-consent-error').hidden=true;demoError.hidden=true;demoEmail.removeAttribute('aria-invalid')});
 const faq = [
  ['Можно ли доверять проверке AI?', 'AI помогает анализировать информацию, находить несоответствия и важные условия. Критически важные правила и требования рекомендуется подтверждать у официальных источников.'],
  ['VOYA бронирует билеты и отели?', 'Нет. VOYA помогает находить подходящие варианты, анализировать их и планировать поездку. Бронирование осуществляется на сайтах соответствующих сервисов.'],
