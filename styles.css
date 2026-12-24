@@ -271,3 +271,10 @@
 /* The success card replaces the inquiry instructions rather than repeating them. */
 #demo-dialog:has(#demo-success:not([hidden])) :is(#demo-title,#demo-description){display:none}
 #demo-dialog:has(#demo-success:not([hidden])) .demo-check{margin-top:2px}
+
+/* Scroll-linked photo framing. The original compositions and hit areas stay intact at rest. */
+.scene-photo{--photo-frame:0;--photo-frame-side:46px;--photo-frame-edge:12px;--photo-frame-radius:42px;clip-path:inset(calc(var(--photo-frame)*var(--photo-frame-edge)) calc(var(--photo-frame)*var(--photo-frame-side)) round calc(var(--photo-frame)*var(--photo-frame-radius)))}
+.mobile .scene-photo{--photo-frame-side:12px;--photo-frame-edge:8px;--photo-frame-radius:24px}
+.scene-photo:focus-within{clip-path:none}
+@media(prefers-reduced-motion:reduce){.scene-photo{clip-path:none}}
+@media print{.scene-photo{clip-path:none}}
