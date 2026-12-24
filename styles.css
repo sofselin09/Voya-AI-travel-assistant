@@ -311,3 +311,16 @@
 
 /* The bow points down the page: the yacht and its wake glide into the FAQ together. */
 .js .scene-faq :is(.layer-2302-225,.layer-2309-805){transform:translate3d(0,var(--boat-shift,0px),0);opacity:var(--boat-opacity,1);will-change:transform,opacity;pointer-events:none}
+
+/* Final ferry window: pull back to the original full-bleed view, then reveal the CTA. */
+.scene-final.scene-photo{clip-path:none}
+.scene-final :is(.layer-2308-345,.layer-2309-836){
+  transform:scale(var(--final-zoom,1));transform-origin:50% 41%;will-change:transform;pointer-events:none
+}
+.js .scene-final :is(.layer-2308-346,.layer-2308-348,.layer-2308-350,.scene-heading,.layer-2309-842){
+  opacity:var(--final-copy,1);will-change:opacity
+}
+.js .scene-final .demo-button{opacity:var(--final-action,1);will-change:opacity}
+.js .scene-final:focus-within{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}
+@media(prefers-reduced-motion:reduce){.js .scene-final{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}}
+@media print{.js .scene-final{--final-zoom:1!important;--final-copy:1!important;--final-action:1!important}}
