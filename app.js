@@ -51,9 +51,9 @@ function updatePhotoFrames() {
     // Keep the chat photo intact when it is in view; feather only on the way out.
     if (scene.classList.contains('scene-chat')) {
       const extent = Math.min(h,r.height);
-      const exit = reduced.matches ? 0 : smoothFrame((-r.top - extent*.04)/(extent*.28));
+      const progress = Math.max(0,Math.min(1,-r.top/(extent*.14)));
+      const exit = reduced.matches ? 0 : progress*(2-progress);
       scene.style.setProperty('--chat-exit-fade',exit.toFixed(4));
-      scene.classList.toggle('chat-exiting',exit>.001);
     }
   }
 }
