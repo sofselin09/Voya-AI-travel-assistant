@@ -281,13 +281,21 @@
 @media(prefers-reduced-motion:reduce){.scene-photo{clip-path:none}}
 @media print{.scene-photo{clip-path:none}}
 
-/* Scenario cards: generous breathing room and a soft spill of light from the AI scene. */
+
+/* Scenario cards: preserve the larger breathing room. */
 .desktop .scene-scenarios{height:960px}
 .desktop .scene-scenarios>.scene-content{height:832px;top:64px}
 .mobile .scene-scenarios{height:913.375px}
 .mobile .scene-scenarios>.scene-content{height:841.375px;top:36px}
-.scene-scenarios::before{content:"";position:absolute;inset:0 0 auto;height:170px;pointer-events:none;background:radial-gradient(ellipse 53% 100% at 26% 0%,rgba(238,202,158,.18),transparent 100%),radial-gradient(ellipse 72% 105% at 78% -3%,rgba(133,185,211,.23),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 50%,transparent 100%);z-index:0}
-.scene-scenarios>.scene-content{z-index:1}
-.scene-chat::after{content:"";position:absolute;inset:auto 0 0;height:112px;pointer-events:none;z-index:5;background:linear-gradient(to bottom,transparent 0%,rgba(249,252,255,.17) 30%,rgba(249,252,255,.78) 65%,var(--paper) 100%)}
-.mobile .scene-scenarios::before{height:105px}
-.mobile .scene-chat::after{height:76px}
+
+/* A single feathered edge, applied only to the photo, never to the laptop
+   outline or chat UI. The section itself remains full width. */
+.scene-chat.scene-photo{clip-path:none}
+.desktop .scene-chat .layer-2443-176{display:none}
+.desktop .scene-chat .layer-2400-155{filter:blur(4.9px) brightness(.65);--photo-fade:78px}
+.mobile .scene-chat .layer-2429-152{--photo-fade:100px}
+.scene-chat :is(.layer-2400-155,.layer-2429-152){
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - var(--photo-fade)),rgba(0,0,0,.94) calc(100% - var(--photo-fade)*.8),rgba(0,0,0,.68) calc(100% - var(--photo-fade)*.6),rgba(0,0,0,.29) calc(100% - var(--photo-fade)*.35),rgba(0,0,0,.05) calc(100% - var(--photo-fade)*.12),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - var(--photo-fade)),rgba(0,0,0,.94) calc(100% - var(--photo-fade)*.8),rgba(0,0,0,.68) calc(100% - var(--photo-fade)*.6),rgba(0,0,0,.29) calc(100% - var(--photo-fade)*.35),rgba(0,0,0,.05) calc(100% - var(--photo-fade)*.12),transparent 100%)
+}
+.desktop .scene-chat .layer-2426-116{width:min(1357px,calc(var(--scene-width,1280px) - 36px));height:auto;aspect-ratio:1357/722}
